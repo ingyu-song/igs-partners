@@ -1339,6 +1339,11 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span data-i18n="nav.dd">DD Engine</span>
     </button>
+    <button type="button" data-wtab="research">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span data-i18n="nav.research">Research</span>
+      <span class="nav-badge" id="nbRes">7</span>
+    </button>
     <button type="button" data-wtab="team">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span data-i18n="nav.team">Team &amp; IC</span>
@@ -1444,11 +1449,15 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
           <span style="font-size:11px;letter-spacing:.18em;opacity:.62;text-transform:uppercase" data-i18n="brand.sub">Seoul · Singapore</span>
         </div>
         <div class="f-top-right">
+          <a href="https://ingyu-song.github.io/igs-research/" class="btn-ghost-w" style="padding:7px 13px;font-size:11px" target="_blank" rel="noopener">IGS Research ↗</a>
           <div class="pill-lang-inline" role="group" aria-label="Language switcher">
             <button type="button" data-lang="ko" aria-pressed="true">KO</button>
             <button type="button" data-lang="en" aria-pressed="false">EN</button>
             <button type="button" data-lang="zh" aria-pressed="false">中文</button>
           </div>
+          <a class="btn-ghost-w" style="padding:7px 14px;font-size:11px" href="research/index.html" target="_blank" rel="noopener">
+            <span data-i18n="front.research">Research</span> ↗
+          </a>
           <button type="button" class="btn-ghost-w" style="padding:7px 14px;font-size:11px" data-enter-work>
             <span data-i18n="front.openWork">Workspace</span> →
           </button>
@@ -1466,6 +1475,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
             <span aria-hidden="true">→</span>
           </button>
           <a class="btn-ghost-w" href="#f-pulse" data-i18n="front.ctaRadar">Live Deal Radar</a>
+          <a class="btn-ghost-w" href="research/index.html" target="_blank" rel="noopener"><span data-i18n="front.research">Research</span> ↗</a>
         </div>
         <div class="hero-skyline-ctrl" role="group" aria-label="Skyline backdrop switcher">
           <button type="button" class="sky-btn active" data-set-sky="seoul"><i></i><span>01 · SEOUL</span></button>
@@ -1794,6 +1804,46 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
         <div class="w-panel" id="ddRows"></div>
       </section>
 
+      <!-- TAB 4.2: RESEARCH LIBRARY (IGS RESEARCH + DEAL DD VAULT) -->
+      <section data-wpanel="research" hidden>
+        <div class="w-panel">
+          <div class="w-panel-head">
+            <div>
+              <h3 data-i18n="res.pubTitle">IGS Research · Published Reports &amp; Models</h3>
+              <div style="font-size:12px;color:var(--mute);margin-top:3px" data-i18n="res.pubSub">Public research division of IGS Partners — industry primers, PE deal memos, and valuation models</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <div style="display:flex;gap:4px" id="resFilterBtns"></div>
+              <a href="https://ingyu-song.github.io/igs-research/" target="_blank" rel="noopener" class="w-btn pri sm" data-i18n="res.openSite">Open IGS Research ↗</a>
+            </div>
+          </div>
+          <div class="df-grid" id="resCatalogGrid"></div>
+        </div>
+
+        <div class="w-panel">
+          <div class="w-panel-head">
+            <div>
+              <h3 data-i18n="res.vaultTitle">Internal Deal DD Vault (dd/ &amp; Field Logs)</h3>
+              <div style="font-size:12px;color:var(--mute);margin-top:3px" data-i18n="res.vaultSub">Private deal research tracks managed by Min-Jae Choi (Industry), Rachel Lim (Field/Muse), Ha-Rin Jung &amp; Jun-Ho Lee</div>
+            </div>
+            <button type="button" class="w-btn sm" data-goto-wtab="dd" data-i18n="nav.dd">DD Engine</button>
+          </div>
+          <div class="w-scroll">
+            <table class="w-table">
+              <thead><tr>
+                <th data-i18n="col.target">Target</th>
+                <th data-i18n="col.sector">Sector</th>
+                <th data-i18n="res.folder">Local Folder</th>
+                <th>DD</th>
+                <th data-i18n="res.owners">Research Owners</th>
+                <th></th>
+              </tr></thead>
+              <tbody id="resVaultBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- TAB 4.5: TEAM & IC ROOM (10-PERSON AGENT ORG + PARTNER IC DEBATE) -->
       <section data-wpanel="team" hidden>
         <div class="w-panel">
@@ -1969,6 +2019,7 @@ const I18N = {
     'nav.dealflow': '딜 플로우',
     'nav.pipeline': '딜 파이프라인',
     'nav.dd': '실사 엔진',
+    'nav.research': '리서치',
     'nav.team': '팀 · 투심위',
     'nav.fundGroup': '펀드 · 네트워크',
     'nav.fund': '펀드 · 벤치마크',
@@ -1976,6 +2027,7 @@ const I18N = {
     'util.export': '백업',
     'util.import': '불러오기',
     'front.openWork': '실무 모드',
+    'front.research': '리서치',
     'front.eyebrow': 'Fund I · 1,000억 모델 PE 플랫폼',
     'front.heroHtml': '<em>휴식</em>의 자본.',
     'front.sub': '1,000억 KRW · 한국 및 APAC 호스피탈리티·레저 PE',
@@ -2016,7 +2068,7 @@ const I18N = {
     'act.addToPipe': '+ 파이프라인',
     'act.removeFromPipe': '파이프라인 빼기 ×',
     'act.website': '공식 사이트 ↗',
-    'act.webSearch': '웹 검색 ↗',
+    'act.webSearch': '구글 검색 ↗',
     'act.save': '저장',
     'act.openDd': '실사 열기',
     'act.delete': '삭제',
@@ -2120,6 +2172,17 @@ const I18N = {
     'team.copiedAgent': '에이전트 프롬프트를 복사했습니다',
     'team.logged': '대표 파트너 IC 의견을 기록했습니다',
     'team.humanBadge': '대표 파트너 (나)',
+    'res.pubTitle': 'IGS Research · 퍼블릭 리서치 & 밸류에이션 모델',
+    'res.pubSub': 'IGS Partners 산하 리서치 부문 발행물 — PE 딜 분석, 산업 프라이머, 에쿼티/LBO 모델',
+    'res.openSite': 'IGS Research 열기 ↗',
+    'res.all': '전체',
+    'res.reports': '심층 리포트',
+    'res.models': '포트폴리오 모델',
+    'res.openItem': '원문 / 미리보기 ↗',
+    'res.vaultTitle': '내부 딜 실사(DD) 볼트 (dd/ · 현장 로그)',
+    'res.vaultSub': '최민재(산업·규제)·레이첼 림(현장·Muse)·정하린·이준호 에이전트가 축적하는 딜별 실사 아카이브',
+    'res.folder': '로컬 경로',
+    'res.owners': '담당 리서치',
     'empty.none': '없음'
   },
   en: {
@@ -2133,6 +2196,7 @@ const I18N = {
     'nav.dealflow': 'Deal Flow',
     'nav.pipeline': 'Pipeline',
     'nav.dd': 'DD Engine',
+    'nav.research': 'Research',
     'nav.team': 'Team & IC',
     'nav.fundGroup': 'Fund & Network',
     'nav.fund': 'Fund & Comps',
@@ -2140,6 +2204,7 @@ const I18N = {
     'util.export': 'JSON',
     'util.import': 'Import JSON',
     'front.openWork': 'Workspace',
+    'front.research': 'Research',
     'front.eyebrow': 'Fund I · ₩100B KRW Model PE Platform',
     'front.heroHtml': 'Capital for <em>Rest</em>.',
     'front.sub': '₩100B KRW · Korea & APAC Hospitality & Leisure PE',
@@ -2179,8 +2244,8 @@ const I18N = {
     'act.addDeal': 'Add to Pipeline',
     'act.addToPipe': '+ Pipeline',
     'act.removeFromPipe': 'Remove ×',
-    'act.website': 'Website ↗',
-    'act.webSearch': 'Search ↗',
+    'act.website': 'Official Site ↗',
+    'act.webSearch': 'Google ↗',
     'act.save': 'Save',
     'act.openDd': 'Open DD',
     'act.delete': 'Delete',
@@ -2284,6 +2349,17 @@ const I18N = {
     'team.copiedAgent': 'Agent prompt copied to clipboard',
     'team.logged': 'Managing Partner IC opinion logged',
     'team.humanBadge': 'Managing Partner (Me)',
+    'res.pubTitle': 'IGS Research · Published Reports & Models',
+    'res.pubSub': 'Public research division of IGS Partners — PE deal memos, industry primers, and financial models',
+    'res.openSite': 'Open IGS Research ↗',
+    'res.all': 'All',
+    'res.reports': 'Deep Reports',
+    'res.models': 'Portfolio Models',
+    'res.openItem': 'Open Report ↗',
+    'res.vaultTitle': 'Internal Deal DD Vault (dd/ & Field Logs)',
+    'res.vaultSub': 'Private deal-level research archives maintained by Min-Jae Choi, Rachel Lim, Ha-Rin Jung & Jun-Ho Lee',
+    'res.folder': 'Local Path',
+    'res.owners': 'Research Owners',
     'empty.none': 'None'
   },
   zh: {
@@ -2297,6 +2373,7 @@ const I18N = {
     'nav.dealflow': '项目流',
     'nav.pipeline': '项目管线',
     'nav.dd': '尽调引擎',
+    'nav.research': '研究库',
     'nav.team': '团队与投委会',
     'nav.fundGroup': '基金与网络',
     'nav.fund': '基金与对标',
@@ -2304,6 +2381,7 @@ const I18N = {
     'util.export': '导出',
     'util.import': '导入 JSON',
     'front.openWork': '进入工作台',
+    'front.research': '研究报告',
     'front.eyebrow': '一期基金 · 1,000亿韩元模型私募平台',
     'front.heroHtml': '<em>休憩</em>资本。',
     'front.sub': '1,000亿韩元 · 韩国及亚太酒店与休闲私募股权',
@@ -2335,7 +2413,7 @@ const I18N = {
     'radar.axisY': '匹配度',
     'radar.hint': '悬停或点击雷达节点查看标的详情',
     'front.firmKicker': '04 · 机构与创始人',
-    'front.founderName': '宋仁圭 (In Gyu Song)',
+    'front.founderName': '宋仁逵 (In Gyu Song)',
     'front.founderRole': '创始管理合伙人 · AI 原生投研体系',
     'tag.imm': 'IMM Investment 新加坡',
     'front.disclaimer': '模型基金与投研工作台 · 不构成任何投资建议',
@@ -2344,7 +2422,7 @@ const I18N = {
     'act.addToPipe': '+ 加入管线',
     'act.removeFromPipe': '移出管线 ×',
     'act.website': '官方网站 ↗',
-    'act.webSearch': '网页搜索 ↗',
+    'act.webSearch': '谷歌搜索 ↗',
     'act.save': '保存',
     'act.openDd': '打开尽调',
     'act.delete': '删除',
@@ -2434,7 +2512,7 @@ const I18N = {
     'toast.imported': '已导入 JSON 数据',
     'empty.flow': '暂无符合筛选条件的标的。',
     'team.icTitle': '合伙人投委会 (IC) 与尽调协作室',
-    'team.mpPrompt': '创始管理合伙人决策日志 (宋仁圭 · Founder & MP)',
+    'team.mpPrompt': '创始管理合伙人决策日志 (宋仁逵 · Founder & MP)',
     'team.postBtn': '记录合伙人意见',
     'team.dispatchTitle': '实务员工 Agent 任务分派',
     'team.orgTitle': 'IGS Partners · 10人 AI 原生私募架构',
@@ -2448,6 +2526,17 @@ const I18N = {
     'team.copiedAgent': '已复制该员工 Agent 提示词',
     'team.logged': '已记录管理合伙人 IC 决策意见',
     'team.humanBadge': '管理合伙人 (本人)',
+    'res.pubTitle': 'IGS Research · 公开研报与估值模型',
+    'res.pubSub': 'IGS Partners 旗下研究部公开作品——PE 并购备忘录、行业深度框架与财务模型',
+    'res.openSite': '打开 IGS Research ↗',
+    'res.all': '全部',
+    'res.reports': '深度报告',
+    'res.models': '估值模型',
+    'res.openItem': '打开原文 ↗',
+    'res.vaultTitle': '内部项目尽调档案库 (dd/ 与实地日志)',
+    'res.vaultSub': '由崔敏宰（行研）、林瑞琪（实地/Muse）、郑夏琳与李俊浩共同维护的项目级私密尽调资料',
+    'res.folder': '本地路径',
+    'res.owners': '负责研究员',
     'empty.none': '暂无'
   }
 };
@@ -2768,7 +2857,7 @@ const STARTER_DEALS = [
     name_en: 'Hongkong Street Boutique Hotel (LUMA41)',
     name_zh: '新加坡香港街精品酒店 (LUMA41)',
     sector: 'Hotels & Villas', region: 'Singapore', structure: 'Buyout', ticket: 180, stage: 'Sourcing',
-    website: 'https://www.edgeprop.sg/property-news/boutique-hotel-on-hongkong-street-for-sale-at-319-mil',
+    website: 'https://luma41.com/',
     source: 'https://news.google.com/rss/articles/CBMihwFBVV95cUxNaWsyZUhVWHRlLTdTM0g5a1VqbGUtd0pUV3J5MHczdVhtX3lrYTd6LVIyRFFNZUM1ajZCV1ZabkNsTmx0TENfUGs3VUVDZEhuTXZ2cWhHTlg3NGtuMExxR2VFWVpqajlobHltRkdxM0Y0d184Q3ZpN3lpTC14dGNkMmZzRjdNWDg?oc=5',
     notes: 'Singapore CBD boutique hotel listed at S$31.9M (~₩43B EV). Fits APAC 30% sleeve with leverage.',
     dd: {}, created: '2026-12-06'
@@ -2793,6 +2882,7 @@ let PIPE_VIEW = 'kanban';
 let DD_AGENT = '';
 let NET_ROLE = '';
 let TEAM_DEPT = '';
+let RES_CAT = '';
 let IC_VERDICT = 'WAIT';
 let OPEN_AGENT_PROMPTS = new Set();
 let RING_ACTIVE = -1;
@@ -2895,14 +2985,16 @@ function getGroups() {
   }).sort((a, b) => b.fit - a.fit || b.date.localeCompare(a.date));
 }
 
-function webBtnHtml(website, targetName, darkStyle) {
+function webBtnHtml(website, targetName, darkStyle, region) {
   const hasSite = website && safeUrl(website) !== '#';
-  const href = hasSite ? safeUrl(website) : `https://www.google.com/search?q=${encodeURIComponent(targetName || '')}`;
+  const q = [targetName || '', region && region !== 'Korea' ? region : ''].filter(Boolean).join(' ');
+  const href = hasSite ? safeUrl(website) : `https://www.google.com/search?q=${encodeURIComponent(q)}`;
   const label = hasSite ? t('act.website') : t('act.webSearch');
+  const tip = hasSite ? website : 'No standalone operating site yet — search on Google';
   if (darkStyle) {
-    return `<a class="btn-ghost-w" style="padding:9px 13px;font-size:11px" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    return `<a class="btn-ghost-w" style="padding:9px 13px;font-size:11px" href="${esc(href)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(label)}</a>`;
   }
-  return `<a class="w-btn sm" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  return `<a class="w-btn sm" href="${esc(href)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 }
 
 function findDealByTarget(targetName) {
@@ -3037,7 +3129,7 @@ function setWTab(tab) {
   store.set('igs-wtab', WTAB);
   $$('[data-wpanel]').forEach(el => el.hidden = el.dataset.wpanel !== WTAB);
   $$('#workNav button[data-wtab]').forEach(b => b.setAttribute('aria-current', b.dataset.wtab === WTAB ? 'page' : 'false'));
-  const titleMap = { command: 'nav.command', dealflow: 'nav.dealflow', pipeline: 'nav.pipeline', dd: 'nav.dd', team: 'nav.team', fund: 'nav.fund', network: 'nav.network' };
+  const titleMap = { command: 'nav.command', dealflow: 'nav.dealflow', pipeline: 'nav.pipeline', dd: 'nav.dd', research: 'nav.research', team: 'nav.team', fund: 'nav.fund', network: 'nav.network' };
   $('#wTitle').textContent = t(titleMap[WTAB] || 'nav.command');
   $('#wSub').textContent = `IGS Partners · ${t('brand.sub')} · Fund I`;
 }
@@ -3774,12 +3866,100 @@ function renderTeam() {
   }).join('');
 }
 
+const PUBLISHED_RESEARCH = [
+  {
+    cat: 'report', date: '2026.10.31', tag: 'Industry Primer',
+    url: 'https://ingyu-song.github.io/igs-research/sector/aerospace-aftermarket/',
+    title: { ko: 'Aerospace Aftermarket: 여행 trade가 아니라 shortage trade', en: 'Aerospace Aftermarket: A Shortage Trade, Not a Travel Trade', zh: '航空后市场深度框架：供给短缺交易' },
+    desc:  { ko: '$136bn MRO 시장 구조, 엔진 OEM·병목 가격 결정력, 2026년 가을 기관 수급 분석.', en: '$136B MRO TAM structure, engine OEM & bottleneck pricing power, and Autumn 2026 institutional flows.', zh: '$1,360亿 MRO 市场结构、发动机 OEM 与物理瓶颈定价权及 2026 秋季机构持仓分析。' }
+  },
+  {
+    cat: 'report', date: '2026.04.23', tag: 'PE Deal Research',
+    url: 'https://ingyu-song.github.io/igs-research/sector/hillhouse-igis-acquisition/',
+    title: { ko: '힐하우스의 이지스자산운용 인수 (1.1조원)', en: 'Hillhouse Acquisition of IGIS Asset Management (₩1.1T)', zh: '高瓴资本收购 IGIS Asset Management (1.1万亿韩元)' },
+    desc:  { ko: '한국 최대 부동산 AM(AUM 73.3조) 경영권 98.8% 인수 분석, Rava–Samty 크로스보더 시너지 및 규제 허들.', en: '98.8% buyout of Korea’s #1 real estate AM (₩73.3T AUM), Rava–Samty platform synergies, and regulatory hurdles.', zh: '收购韩国头号不动产资管 98.8% 股权分析、日韩平台协同及监管审批关键风险。' }
+  },
+  {
+    cat: 'model', date: '2026.10.18', tag: 'Equity Research · SOTP/DCF',
+    url: 'https://ingyu-song.github.io/igs-research/#semianalysis-stock-pitch-2026',
+    title: { ko: 'Nitto Boseki (TYO: 3110) — SELL Pitch & Model', en: 'Nitto Boseki (TYO: 3110) — SemiAnalysis Pitch & Model', zh: '日东纺 Nitto Boseki (TYO: 3110) — 卖出评级与估值模型' },
+    desc:  { ko: 'AI 패키징 T-glass 핵심 공급사 SOTP + DCF 몬테카를로 밸류에이션 (목표가 ¥2,392, -20%).', en: 'AI chip packaging T-glass leader: SELL rating at ¥2,392 (-20%) via SOTP + DCF Monte Carlo.', zh: 'AI 芯片封装 T-Glass 龙头分部估值与 DCF 蒙特卡洛交叉验证（目标价 ¥2,392，-20%）。' }
+  },
+  {
+    cat: 'model', date: '2025.03', tag: 'LBO · Equity Research',
+    url: 'https://ingyu-song.github.io/igs-research/#nus-pe-club',
+    title: { ko: 'NUS PE Club — Coinbase LBO & EOS Energy', en: 'NUS PE Club — Coinbase LBO & EOS Energy Research', zh: 'NUS PE 社团 — Coinbase LBO 与 EOS Energy 研报' },
+    desc:  { ko: 'Coinbase 가상 LBO 인수금융·수익률 모델 및 EOS Energy 에쿼티 리서치 메모/모델.', en: 'Hypothetical Coinbase LBO structuring & valuation model plus EOS Energy equity research package.', zh: 'Coinbase 假设性 LBO 融资结构与估值模型，以及 EOS Energy 股票深度研究包。' }
+  },
+  {
+    cat: 'model', date: '2025.02', tag: '2nd / 60 Teams · CFA',
+    url: 'https://ingyu-song.github.io/igs-research/#cfa-challenge-2025',
+    title: { ko: 'CFA Research Challenge 2025 — Grab Holdings', en: 'CFA Research Challenge 2025 — Grab Holdings (2nd / 60)', zh: '2025 CFA 全球投研大赛 — Grab Holdings (NUS 亚军)' },
+    desc:  { ko: 'NUS 라운드 60개 팀 중 2위(First Runner Up) 수상 프레젠테이션·리포트·밸류에이션 모델.', en: 'First Runner Up out of 60 teams in the NUS round — full deck, written report, and financial model.', zh: 'NUS 赛区 60 支队伍第 2 名作品，含完整路演稿、研报与财务估值模型。' }
+  },
+  {
+    cat: 'model', date: '2024.11', tag: 'Startup · KSGC',
+    url: 'https://ingyu-song.github.io/igs-research/#linetype-technologies',
+    title: { ko: 'Linetype Technologies — KSGC 2024 Pitch Package', en: 'Linetype Technologies — K-Startup Grand Challenge 2024', zh: 'Linetype Technologies — KSGC 2024 商业计划书' },
+    desc:  { ko: 'K-Startup Grand Challenge 2024 지원서, 피치덱 및 창업자 추천서 패키지.', en: 'Application form, pitch deck, and founder recommendation letter for KSGC 2024.', zh: '2024 韩国 K-Startup Grand Challenge 申请材料、路演稿与创始人推荐信。' }
+  },
+  {
+    cat: 'model', date: '2024.09', tag: 'CFA Case Study',
+    url: 'https://ingyu-song.github.io/igs-research/#nus-cfa-club',
+    title: { ko: 'NUS CFA Club — Corporate Issuer Case Study', en: 'NUS CFA Club — Corporate Issuer Case Study', zh: 'NUS CFA 社团 — 公司发行人案例研究' },
+    desc:  { ko: 'NUS CFA Club 주간 세션 기업 발행자(Corporate Issuer) 자본구조·거버넌스 케이스 스터디.', en: 'Weekly session case study on corporate issuer capital structure and governance.', zh: 'NUS CFA 社团周度案例研讨：公司发行人资本结构与公司治理分析。' }
+  }
+];
+
+function renderResearch() {
+  if ($('#nbRes')) $('#nbRes').textContent = PUBLISHED_RESEARCH.length;
+  const cats = [
+    { id: '', lbl: `${t('res.all')} (${PUBLISHED_RESEARCH.length})` },
+    { id: 'report', lbl: `${t('res.reports')} (${PUBLISHED_RESEARCH.filter(x => x.cat === 'report').length})` },
+    { id: 'model', lbl: `${t('res.models')} (${PUBLISHED_RESEARCH.filter(x => x.cat === 'model').length})` }
+  ];
+  $('#resFilterBtns').innerHTML = cats.map(c => `<button type="button" class="w-btn sm" data-rcat="${c.id}" aria-pressed="${RES_CAT === c.id}">${esc(c.lbl)}</button>`).join('');
+
+  const items = PUBLISHED_RESEARCH.filter(x => !RES_CAT || x.cat === RES_CAT);
+  $('#resCatalogGrid').innerHTML = items.map(it => `
+    <article class="df-card" style="border-top:2.5px solid ${it.cat === 'report' ? 'var(--burg)' : 'var(--ink)'}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="w-chip ${it.cat === 'report' ? 'burg' : ''}">${esc(it.tag)}</span>
+        <span style="font-size:11.5px;color:var(--mute)">${esc(it.date)}</span>
+      </div>
+      <h4 style="margin:2px 0 0;font:500 18px/1.25 var(--serif)">${esc(it.title[LANG])}</h4>
+      <p class="df-why">${esc(it.desc[LANG])}</p>
+      <div style="margin-top:auto;padding-top:6px">
+        <a href="${esc(it.url)}" target="_blank" rel="noopener" class="w-btn sm ${it.cat === 'report' ? 'pri' : ''}">${esc(t('res.openItem'))}</a>
+      </div>
+    </article>
+  `).join('');
+
+  const active = DEALS.filter(d => d.stage !== 'Passed');
+  $('#resVaultBody').innerHTML = active.length ? active.map(d => {
+    const done = DD.filter(x => (d.dd || {})[x.k] === 'done').length;
+    const slug = (d.id || d.name).replace(/[^a-zA-Z0-9-]/g, '').slice(0, 24) || 'deal';
+    const mc = memberById('res-choi'), rl = memberById('res-lim');
+    return `<tr>
+      <td><b>${esc(dName(d))}</b></td>
+      <td>${esc(lblSector(d.sector))}</td>
+      <td><code style="font-size:11.5px;color:var(--mute)">dd/${esc(slug)}/</code></td>
+      <td><span class="w-chip ${done > 0 ? 'burg' : ''}">${done}/8</span></td>
+      <td style="font-size:12px">${mc ? esc(mc.name[LANG]) : 'MC'} · ${rl ? esc(rl.name[LANG]) : 'RL'}</td>
+      <td style="white-space:nowrap">
+        <button type="button" class="w-btn sm" data-jump-dd="${esc(d.id)}">DD →</button>
+      </td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="6" style="color:var(--mute)">${esc(t('empty.none'))}</td></tr>`;
+}
+
 function renderAll() {
   renderFrontArtifacts();
   renderCommand();
   renderFlow();
   renderPipeline();
   renderDD();
+  renderResearch();
   renderTeam();
   renderFundAndBench();
   renderNetwork();
@@ -3953,6 +4133,12 @@ $('#deptChips').addEventListener('click', e => {
   TEAM_DEPT = b.dataset.dept;
   renderTeam();
 });
+$('#resFilterBtns').addEventListener('click', e => {
+  const b = e.target.closest('button[data-rcat]');
+  if (!b) return;
+  RES_CAT = b.dataset.rcat;
+  renderResearch();
+});
 $('#icVerdictBtns').addEventListener('click', e => {
   const b = e.target.closest('button[data-verdict]');
   if (!b) return;
@@ -4046,9 +4232,11 @@ setMode(MODE);
     DEALS = DEALS.map(d => {
       const sd = seedById.get(d.id) || {};
       const fl = flowByTgt.get(d.name) || {};
+      const freshWeb = sd.website || fl.website || '';
+      const cleanOld = d.website && !/edgeprop\.sg\/property-news|cndc\.kr|ifez\.go\.kr/.test(d.website) ? d.website : '';
       return {
         ...d,
-        website: d.website || sd.website || fl.website || '',
+        website: freshWeb || cleanOld,
         name_en: d.name_en || sd.name_en || fl.target_en || '',
         name_zh: d.name_zh || sd.name_zh || fl.target_zh || ''
       };
