@@ -1128,6 +1128,90 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
 .sim-metric b { display: block; font: 400 28px/1.1 var(--serif); color: var(--burg); margin-top: 4px; }
 :root[data-theme="dark"] .sim-metric b { color: #F28EA5; }
 
+/* Team & IC Debate Room */
+.ic-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; align-items: start; }
+.ic-thread { display: flex; flex-direction: column; gap: 12px; }
+.ic-msg {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 15px 16px;
+  border-left: 3px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ic-msg.stance-bull { border-left-color: var(--burg); }
+.ic-msg.stance-bear { border-left-color: var(--ink); background: var(--bg-subtle); }
+.ic-msg.stance-mp { border-left-color: var(--burg-bright); background: var(--burg-04); }
+.ic-msg-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.agent-av {
+  width: 34px; height: 34px;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+  font: 600 12px/1 var(--serif);
+  letter-spacing: 0.08em;
+  border: 1px solid var(--ink);
+  background: var(--bg-elev);
+  color: var(--ink);
+}
+.agent-av.dept-partners { background: #FFFFFF; color: #0A0A0A; border: 1.5px solid #0A0A0A; box-shadow: inset 0 -3px 0 var(--burg); }
+.agent-av.dept-deal { background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; }
+.agent-av.dept-research { background: var(--burg-14); color: var(--burg); border-color: rgba(110,13,37,0.45); }
+.agent-av.dept-ops { background: var(--burg); color: #FFFFFF; border-color: var(--burg); }
+.agent-av.dept-ir { background: var(--bg-subtle); color: var(--ink); border: 1px solid var(--burg); }
+:root[data-theme="dark"] .agent-av.dept-research { color: #F28EA5; background: rgba(110,13,37,0.35); }
+.ic-msg-body { margin: 0; font-size: 13px; line-height: 1.62; color: var(--ink-2); }
+.ic-stance {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+}
+.ic-stance.bull { background: var(--burg-08); color: var(--burg); border-color: rgba(110,13,37,0.38); }
+.ic-stance.bear { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.ic-stance.mp { background: var(--burg); color: #FFFFFF; border-color: var(--burg); }
+:root[data-theme="dark"] .ic-stance.bull { color: #F28EA5; background: rgba(110,13,37,0.35); }
+.ic-composer {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dispatch-list { display: flex; flex-direction: column; gap: 8px; }
+.dispatch-item {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+}
+.roster-card {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s var(--ease);
+}
+.roster-card:hover { border-color: rgba(110, 13, 37, 0.45); }
+.roster-card.is-partner { border-top: 2.5px solid var(--burg); }
+.roster-tasks { margin: 0; padding-left: 16px; font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+.roster-tasks li { margin: 2px 0; }
+@media (max-width: 1080px) { .ic-grid { grid-template-columns: 1fr; } }
+
 .toast {
   position: fixed;
   right: 24px; bottom: 24px;
@@ -1255,6 +1339,11 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span data-i18n="nav.dd">DD Engine</span>
     </button>
+    <button type="button" data-wtab="team">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span data-i18n="nav.team">Team &amp; IC</span>
+      <span class="nav-badge" id="nbTeam">10</span>
+    </button>
     <div class="work-nav-group" data-i18n="nav.fundGroup">Fund & Network</div>
     <button type="button" data-wtab="fund">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 4"/></svg>
@@ -1360,6 +1449,9 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
             <button type="button" data-lang="en" aria-pressed="false">EN</button>
             <button type="button" data-lang="zh" aria-pressed="false">中文</button>
           </div>
+          <a class="btn-ghost-w" style="padding:7px 14px;font-size:11px" href="research/index.html" target="_blank" rel="noopener">
+            <span data-i18n="front.research">Research</span> ↗
+          </a>
           <button type="button" class="btn-ghost-w" style="padding:7px 14px;font-size:11px" data-enter-work>
             <span data-i18n="front.openWork">Workspace</span> →
           </button>
@@ -1377,6 +1469,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
             <span aria-hidden="true">→</span>
           </button>
           <a class="btn-ghost-w" href="#f-pulse" data-i18n="front.ctaRadar">Live Deal Radar</a>
+          <a class="btn-ghost-w" href="research/index.html" target="_blank" rel="noopener"><span data-i18n="front.research">Research</span> ↗</a>
         </div>
         <div class="hero-skyline-ctrl" role="group" aria-label="Skyline backdrop switcher">
           <button type="button" class="sky-btn active" data-set-sky="seoul"><i></i><span>01 · SEOUL</span></button>
@@ -1705,6 +1798,57 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
         <div class="w-panel" id="ddRows"></div>
       </section>
 
+      <!-- TAB 4.5: TEAM & IC ROOM (10-PERSON AGENT ORG + PARTNER IC DEBATE) -->
+      <section data-wpanel="team" hidden>
+        <div class="w-panel">
+          <div class="w-panel-head">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <h3 data-i18n="team.icTitle">Partner IC &amp; DD Working Room</h3>
+              <select class="w-select" id="teamDeal" style="min-width:240px" aria-label="Select deal for IC debate"></select>
+              <span class="w-chip burg" id="teamDealBadge">–</span>
+            </div>
+            <button type="button" class="w-btn sm" id="teamJumpDdBtn" data-i18n="act.openDd">Open DD</button>
+          </div>
+
+          <div class="ic-grid">
+            <div>
+              <div class="ic-thread" id="icThread"></div>
+              <form class="ic-composer" id="icForm">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                  <span style="font-size:12px;font-weight:600" data-i18n="team.mpPrompt">Managing Partner Decision Log (In Gyu Song)</span>
+                  <div style="display:flex;gap:4px" id="icVerdictBtns">
+                    <button type="button" class="w-btn sm" data-verdict="GO" aria-pressed="false">GO</button>
+                    <button type="button" class="w-btn sm" data-verdict="WAIT" aria-pressed="true">WAIT</button>
+                    <button type="button" class="w-btn sm" data-verdict="PASS" aria-pressed="false">PASS</button>
+                    <button type="button" class="w-btn sm" data-verdict="NOTE" aria-pressed="false">NOTE</button>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <input class="w-input" id="icInput" style="flex:1;min-width:220px" placeholder="Record your IC opinion, walk-away price, or follow-up order..." required>
+                  <button type="submit" class="w-btn pri" data-i18n="team.postBtn">Log MP Opinion</button>
+                </div>
+              </form>
+            </div>
+
+            <div>
+              <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px" data-i18n="team.dispatchTitle">Staff Agent Task Dispatch</div>
+              <div class="dispatch-list" id="dispatchList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-panel">
+          <div class="w-panel-head">
+            <div>
+              <h3 data-i18n="team.orgTitle">IGS Partners · 10-Person AI-Native Organization</h3>
+              <div style="font-size:12px;color:var(--mute);margin-top:3px" data-i18n="team.orgSub">2 Managing Partners (incl. Founder) · 4 Deal Team · 2 Research &amp; Field DD · 1 Portfolio Ops · 1 IR &amp; Fund Ops</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap" id="deptChips"></div>
+          </div>
+          <div class="roster-grid" id="rosterGrid"></div>
+        </div>
+      </section>
+
       <!-- TAB 5: FUND & BENCHMARKS -->
       <section data-wpanel="fund" hidden>
         <div class="w-panel">
@@ -1798,6 +1942,8 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
 
 <script id="flowData" type="application/json">/*DEALFLOW*/</script>
 <script id="netData" type="application/json">/*NETWORK*/</script>
+<script id="rosterData" type="application/json">/*ROSTER*/</script>
+<script id="icData" type="application/json">/*ICDEBATES*/</script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -1809,6 +1955,8 @@ const fmt = v => v == null ? '–' : Math.round(v).toLocaleString('en-US');
 
 let FLOW = JSON.parse($('#flowData').textContent);
 const NET = JSON.parse($('#netData').textContent);
+const ROSTER = JSON.parse($('#rosterData').textContent);
+const IC_DEBATES = JSON.parse($('#icData').textContent);
 
 /* ==========================================================================
    TRILINGUAL DICTIONARY (KR / EN / ZH)
@@ -1825,12 +1973,14 @@ const I18N = {
     'nav.dealflow': '딜 플로우',
     'nav.pipeline': '딜 파이프라인',
     'nav.dd': '실사 엔진',
+    'nav.team': '팀 · 투심위',
     'nav.fundGroup': '펀드 · 네트워크',
     'nav.fund': '펀드 · 벤치마크',
     'nav.network': '네트워크',
     'util.export': '백업',
     'util.import': '불러오기',
     'front.openWork': '실무 모드',
+    'front.research': '리서치',
     'front.eyebrow': 'Fund I · 1,000억 모델 PE 플랫폼',
     'front.heroHtml': '<em>휴식</em>의 자본.',
     'front.sub': '1,000억 KRW · 한국 및 APAC 호스피탈리티·레저 PE',
@@ -1871,7 +2021,7 @@ const I18N = {
     'act.addToPipe': '+ 파이프라인',
     'act.removeFromPipe': '파이프라인 빼기 ×',
     'act.website': '공식 사이트 ↗',
-    'act.webSearch': '웹 검색 ↗',
+    'act.webSearch': '구글 검색 ↗',
     'act.save': '저장',
     'act.openDd': '실사 열기',
     'act.delete': '삭제',
@@ -1960,6 +2110,21 @@ const I18N = {
     'toast.exported': '파이프라인 JSON을 내보냈습니다',
     'toast.imported': 'JSON 데이터를 불러왔습니다',
     'empty.flow': '필터 조건에 맞는 매물이 없습니다.',
+    'team.icTitle': '파트너 투심위(IC) & 실사 워킹룸',
+    'team.mpPrompt': '대표 파트너 의사결정 로그 (송인규 · Founder & MP)',
+    'team.postBtn': 'IC 의견 등록',
+    'team.dispatchTitle': '실무진 에이전트 작업 배정 · 프롬프트',
+    'team.orgTitle': 'IGS Partners · 10인 AI 네이티브 조직도',
+    'team.orgSub': '대표 파트너 2인(본인 포함) · 투자운용 4 · 리서치/현장실사 2 · 오퍼레이션(Ops) 1 · IR/펀드운용 1',
+    'team.copyAgent': '지시 프롬프트 복사',
+    'team.viewAgent': '역할 프롬프트',
+    'team.stanceBull': '찬성 / 업사이드',
+    'team.stanceBear': '레드팀 / 리스크',
+    'team.stanceNeutral': '중립 / 팩트체크',
+    'team.inputPh': '대표 파트너 의견, 최대 진입가(Walk-away), 추가 실사 지시를 기록하세요...',
+    'team.copiedAgent': '에이전트 프롬프트를 복사했습니다',
+    'team.logged': '대표 파트너 IC 의견을 기록했습니다',
+    'team.humanBadge': '대표 파트너 (나)',
     'empty.none': '없음'
   },
   en: {
@@ -1973,12 +2138,14 @@ const I18N = {
     'nav.dealflow': 'Deal Flow',
     'nav.pipeline': 'Pipeline',
     'nav.dd': 'DD Engine',
+    'nav.team': 'Team & IC',
     'nav.fundGroup': 'Fund & Network',
     'nav.fund': 'Fund & Comps',
     'nav.network': 'Network',
     'util.export': 'JSON',
     'util.import': 'Import JSON',
     'front.openWork': 'Workspace',
+    'front.research': 'Research',
     'front.eyebrow': 'Fund I · ₩100B KRW Model PE Platform',
     'front.heroHtml': 'Capital for <em>Rest</em>.',
     'front.sub': '₩100B KRW · Korea & APAC Hospitality & Leisure PE',
@@ -2018,8 +2185,8 @@ const I18N = {
     'act.addDeal': 'Add to Pipeline',
     'act.addToPipe': '+ Pipeline',
     'act.removeFromPipe': 'Remove ×',
-    'act.website': 'Website ↗',
-    'act.webSearch': 'Search ↗',
+    'act.website': 'Official Site ↗',
+    'act.webSearch': 'Google ↗',
     'act.save': 'Save',
     'act.openDd': 'Open DD',
     'act.delete': 'Delete',
@@ -2108,6 +2275,21 @@ const I18N = {
     'toast.exported': 'Pipeline exported as JSON',
     'toast.imported': 'Pipeline JSON imported',
     'empty.flow': 'No targets match these filters.',
+    'team.icTitle': 'Partner IC & DD Working Room',
+    'team.mpPrompt': 'Managing Partner Decision Log (In Gyu Song · Founder & MP)',
+    'team.postBtn': 'Log MP Opinion',
+    'team.dispatchTitle': 'Staff Agent Task Dispatch',
+    'team.orgTitle': 'IGS Partners · 10-Person AI-Native Organization',
+    'team.orgSub': '2 Managing Partners (incl. Founder) · 4 Deal Team · 2 Research & Field DD · 1 Portfolio Ops · 1 IR & Fund Ops',
+    'team.copyAgent': 'Copy Agent Prompt',
+    'team.viewAgent': 'System Prompt',
+    'team.stanceBull': 'Bull / Upside',
+    'team.stanceBear': 'Red Team / Risk',
+    'team.stanceNeutral': 'Neutral / Fact',
+    'team.inputPh': 'Record your MP opinion, walk-away EV cap, or follow-up DD instruction...',
+    'team.copiedAgent': 'Agent prompt copied to clipboard',
+    'team.logged': 'Managing Partner IC opinion logged',
+    'team.humanBadge': 'Managing Partner (Me)',
     'empty.none': 'None'
   },
   zh: {
@@ -2121,12 +2303,14 @@ const I18N = {
     'nav.dealflow': '项目流',
     'nav.pipeline': '项目管线',
     'nav.dd': '尽调引擎',
+    'nav.team': '团队与投委会',
     'nav.fundGroup': '基金与网络',
     'nav.fund': '基金与对标',
     'nav.network': '机构网络',
     'util.export': '导出',
     'util.import': '导入 JSON',
     'front.openWork': '进入工作台',
+    'front.research': '研究报告',
     'front.eyebrow': '一期基金 · 1,000亿韩元模型私募平台',
     'front.heroHtml': '<em>休憩</em>资本。',
     'front.sub': '1,000亿韩元 · 韩国及亚太酒店与休闲私募股权',
@@ -2158,7 +2342,7 @@ const I18N = {
     'radar.axisY': '匹配度',
     'radar.hint': '悬停或点击雷达节点查看标的详情',
     'front.firmKicker': '04 · 机构与创始人',
-    'front.founderName': '宋仁圭 (In Gyu Song)',
+    'front.founderName': '宋仁逵 (In Gyu Song)',
     'front.founderRole': '创始管理合伙人 · AI 原生投研体系',
     'tag.imm': 'IMM Investment 新加坡',
     'front.disclaimer': '模型基金与投研工作台 · 不构成任何投资建议',
@@ -2167,7 +2351,7 @@ const I18N = {
     'act.addToPipe': '+ 加入管线',
     'act.removeFromPipe': '移出管线 ×',
     'act.website': '官方网站 ↗',
-    'act.webSearch': '网页搜索 ↗',
+    'act.webSearch': '谷歌搜索 ↗',
     'act.save': '保存',
     'act.openDd': '打开尽调',
     'act.delete': '删除',
@@ -2256,6 +2440,21 @@ const I18N = {
     'toast.exported': '已导出项目管线 JSON',
     'toast.imported': '已导入 JSON 数据',
     'empty.flow': '暂无符合筛选条件的标的。',
+    'team.icTitle': '合伙人投委会 (IC) 与尽调协作室',
+    'team.mpPrompt': '创始管理合伙人决策日志 (宋仁圭 · Founder & MP)',
+    'team.postBtn': '记录合伙人意见',
+    'team.dispatchTitle': '实务员工 Agent 任务分派',
+    'team.orgTitle': 'IGS Partners · 10人 AI 原生私募架构',
+    'team.orgSub': '管理合伙人 2人(含本人) · 投资团队 4人 · 行研与实地尽调 2人 · 投后运营(Ops) 1人 · IR与基金运营 1人',
+    'team.copyAgent': '复制任务提示词',
+    'team.viewAgent': '角色提示词',
+    'team.stanceBull': '支持 / 增值',
+    'team.stanceBear': '红队 / 风险',
+    'team.stanceNeutral': '中性 / 事实核查',
+    'team.inputPh': '输入管理合伙人意见、最高入场估值上限或追加尽调指令...',
+    'team.copiedAgent': '已复制该员工 Agent 提示词',
+    'team.logged': '已记录管理合伙人 IC 决策意见',
+    'team.humanBadge': '管理合伙人 (本人)',
     'empty.none': '暂无'
   }
 };
@@ -2576,7 +2775,7 @@ const STARTER_DEALS = [
     name_en: 'Hongkong Street Boutique Hotel (LUMA41)',
     name_zh: '新加坡香港街精品酒店 (LUMA41)',
     sector: 'Hotels & Villas', region: 'Singapore', structure: 'Buyout', ticket: 180, stage: 'Sourcing',
-    website: 'https://www.edgeprop.sg/property-news/boutique-hotel-on-hongkong-street-for-sale-at-319-mil',
+    website: 'https://luma41.com/',
     source: 'https://news.google.com/rss/articles/CBMihwFBVV95cUxNaWsyZUhVWHRlLTdTM0g5a1VqbGUtd0pUV3J5MHczdVhtX3lrYTd6LVIyRFFNZUM1ajZCV1ZabkNsTmx0TENfUGs3VUVDZEhuTXZ2cWhHTlg3NGtuMExxR2VFWVpqajlobHltRkdxM0Y0d184Q3ZpN3lpTC14dGNkMmZzRjdNWDg?oc=5',
     notes: 'Singapore CBD boutique hotel listed at S$31.9M (~₩43B EV). Fits APAC 30% sleeve with leverage.',
     dd: {}, created: '2026-12-06'
@@ -2600,6 +2799,9 @@ let DF_VIEW = 'cards';
 let PIPE_VIEW = 'kanban';
 let DD_AGENT = '';
 let NET_ROLE = '';
+let TEAM_DEPT = '';
+let IC_VERDICT = 'WAIT';
+let OPEN_AGENT_PROMPTS = new Set();
 let RING_ACTIVE = -1;
 let SB_STRUCT = '';
 let RADAR_SECTOR = '';
@@ -2700,14 +2902,16 @@ function getGroups() {
   }).sort((a, b) => b.fit - a.fit || b.date.localeCompare(a.date));
 }
 
-function webBtnHtml(website, targetName, darkStyle) {
+function webBtnHtml(website, targetName, darkStyle, region) {
   const hasSite = website && safeUrl(website) !== '#';
-  const href = hasSite ? safeUrl(website) : `https://www.google.com/search?q=${encodeURIComponent(targetName || '')}`;
+  const q = [targetName || '', region && region !== 'Korea' ? region : ''].filter(Boolean).join(' ');
+  const href = hasSite ? safeUrl(website) : `https://www.google.com/search?q=${encodeURIComponent(q)}`;
   const label = hasSite ? t('act.website') : t('act.webSearch');
+  const tip = hasSite ? website : 'No standalone operating site yet — search on Google';
   if (darkStyle) {
-    return `<a class="btn-ghost-w" style="padding:9px 13px;font-size:11px" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+    return `<a class="btn-ghost-w" style="padding:9px 13px;font-size:11px" href="${esc(href)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(label)}</a>`;
   }
-  return `<a class="w-btn sm" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  return `<a class="w-btn sm" href="${esc(href)}" title="${esc(tip)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 }
 
 function findDealByTarget(targetName) {
@@ -2842,7 +3046,7 @@ function setWTab(tab) {
   store.set('igs-wtab', WTAB);
   $$('[data-wpanel]').forEach(el => el.hidden = el.dataset.wpanel !== WTAB);
   $$('#workNav button[data-wtab]').forEach(b => b.setAttribute('aria-current', b.dataset.wtab === WTAB ? 'page' : 'false'));
-  const titleMap = { command: 'nav.command', dealflow: 'nav.dealflow', pipeline: 'nav.pipeline', dd: 'nav.dd', fund: 'nav.fund', network: 'nav.network' };
+  const titleMap = { command: 'nav.command', dealflow: 'nav.dealflow', pipeline: 'nav.pipeline', dd: 'nav.dd', team: 'nav.team', fund: 'nav.fund', network: 'nav.network' };
   $('#wTitle').textContent = t(titleMap[WTAB] || 'nav.command');
   $('#wSub').textContent = `IGS Partners · ${t('brand.sub')} · Fund I`;
 }
@@ -2855,6 +3059,7 @@ function applyLang() {
   $('#heroTitle').innerHTML = t('front.heroHtml');
   $('#fQ').placeholder = t('search.flow');
   $('#netQ').placeholder = t('search.net');
+  if ($('#icInput')) $('#icInput').placeholder = t('team.inputPh');
   updateModeButton();
   setWTab(WTAB);
   populateSelects();
@@ -3304,8 +3509,37 @@ function renderPipeline() {
   }).join('');
 
   const sel = $('#ddDeal'), cur = sel.value;
-  sel.innerHTML = DEALS.length ? DEALS.map(d => `<option value="${esc(d.id)}">${esc(dName(d))}</option>`).join('') : `<option value="">${esc(t('empty.none'))}</option>`;
+  const dealOpts = DEALS.length ? DEALS.map(d => `<option value="${esc(d.id)}">${esc(dName(d))}</option>`).join('') : `<option value="">${esc(t('empty.none'))}</option>`;
+  sel.innerHTML = dealOpts;
   if (DEALS.some(d => d.id === cur)) sel.value = cur;
+  const tsel = $('#teamDeal'), tcur = tsel.value;
+  tsel.innerHTML = dealOpts;
+  if (DEALS.some(d => d.id === tcur)) tsel.value = tcur;
+}
+
+const DD_OWNER = {
+  founders: 'deal-jung',
+  profile:  'deal-lee',
+  industry: 'res-choi',
+  compete:  'deal-park',
+  checks:   'res-lim',
+  value:    'ops-han',
+  redteam:  'mp-kim',
+  memo:     'mp-andy'
+};
+
+function memberById(id) {
+  return (ROSTER.members || []).find(m => m.id === id);
+}
+
+function fillAgentPrompt(promptTpl, d) {
+  if (!d) return promptTpl.replace(/\{c\}/g, '[Target Deal]').replace(/\{s\}/g, 'Hotels & Villas').replace(/\{r\}/g, 'Korea').replace(/\{st\}/g, 'Buyout').replace(/\{t\}/g, '120');
+  return promptTpl
+    .replace(/\{c\}/g, d.name)
+    .replace(/\{s\}/g, d.sector)
+    .replace(/\{r\}/g, d.region)
+    .replace(/\{st\}/g, normStruct(d.structure))
+    .replace(/\{t\}/g, d.ticket ?? '?');
 }
 
 function renderDD() {
@@ -3315,9 +3549,11 @@ function renderDD() {
 
   $('#ddRoute').innerHTML = DD.map(s => {
     const st = dd[s.k] || 'todo';
+    const owner = memberById(DD_OWNER[s.k]);
     return `<div class="dd-stn ${st === 'done' ? 'is-done' : st === 'running' ? 'is-running' : ''}">
       <b>${esc(s.t[LANG])}</b>
       <span class="who-badge ${s.w}">${esc(whoLbl(s.w))}</span>
+      ${owner ? `<div style="font-size:10.5px;color:var(--mute);margin-top:4px">${esc(owner.name[LANG])}</div>` : ''}
     </div>`;
   }).join('');
 
@@ -3332,12 +3568,16 @@ function renderDD() {
 
   $('#ddRows').innerHTML = DD.filter(s => !DD_AGENT || s.w === DD_AGENT).map(s => {
     const cur = dd[s.k] || 'todo';
+    const owner = memberById(DD_OWNER[s.k]);
     const promptTxt = s.p.replace(/\{c\}/g, d.name).replace(/\{s\}/g, d.sector).replace(/\{r\}/g, d.region).replace(/\{st\}/g, normStruct(d.structure)).replace(/\{t\}/g, d.ticket ?? '?');
     const isOpen = OPEN_PROMPTS.has(s.k);
     return `<div class="dd-row" data-k="${s.k}">
       <div>
         <div style="font:500 16px/1.2 var(--serif)">${esc(s.t[LANG])}</div>
-        <span class="who-badge ${s.w}">${esc(whoLbl(s.w))}</span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px">
+          <span class="who-badge ${s.w}" style="margin-top:0">${esc(whoLbl(s.w))}</span>
+          ${owner ? `<span class="w-chip">${esc(owner.name[LANG])} · ${esc(owner.initials)}</span>` : ''}
+        </div>
       </div>
       <div style="font-size:12.5px">
         <span style="color:var(--mute)">${esc(t('dd.in'))}:</span> ${esc(s.in[LANG])}<br>
@@ -3408,12 +3648,148 @@ function renderNetwork() {
   </tr>`).join('');
 }
 
+function buildFallbackDebate(d) {
+  const nm = dName(d), sec = lblSector(d.sector), st = lblStruct(normStruct(d.structure)), tk = d.ticket ? fmtAmt(d.ticket) : 'TBD';
+  return [
+    {
+      memberId: d.region === 'Korea' ? 'deal-jung' : 'deal-tan',
+      tag: { ko: '소싱 · 딜 앵글', en: 'Origination · Deal Angle', zh: '搜寻 · 交易视角' },
+      stance: 'bull',
+      ko: `${nm} (${sec}, ${st}) 건을 소싱했습니다. 매도자 배경·거래 동기 및 선행 멀티플을 1차 정리 중입니다.`,
+      en: `Originated ${nm} (${sec}, ${st}). Mapping seller motivation, registry history, and comparable transaction multiples.`,
+      zh: `已搜寻标的 ${nm}（${sec}，${st}），正在梳理卖方动机、股权图谱及可比交易倍数。`
+    },
+    {
+      memberId: 'deal-lee',
+      tag: { ko: '재무 · 밸류에이션', en: 'Modeling · Returns', zh: '建模 · 回报测算' },
+      stance: 'neutral',
+      ko: `티켓 ${tk} 기준 ${st} 수익률 모델을 구축 중입니다. 3개년 공시 재무 및 부외 부채(회원권·임대차)를 먼저 검증하겠습니다.`,
+      en: `Building the ${st} returns model at ${tk} equity. Verifying 3-year filings and off-balance-sheet liabilities first.`,
+      zh: `正在按 ${tk} 股权出资搭建 ${st} 回报模型，优先核查三年财报与表外负债。`
+    },
+    {
+      memberId: 'ops-han',
+      tag: { ko: '오퍼레이션 · 밸류업', en: 'Ops · 100-Day Plan', zh: '运营 · 百日计划' },
+      stance: 'bull',
+      ko: `현장 실사 시 시설 리노베이션 CAPEX와 인건비·단가(ADR/유닛 이코노믹스) 개선 여력을 정량화해 100일 PMI 초안을 붙이겠습니다.`,
+      en: `During site DD, I will audit renovation CAPEX and quantify pricing/cost levers for the 100-day PMI plan.`,
+      zh: `实地尽调阶段将重点核验翻新 CAPEX，并量化提价与控本抓手以形成百日整合方案。`
+    },
+    {
+      memberId: 'mp-kim',
+      tag: { ko: '레드팀 · 공동대표 챌린지', en: 'Red Team · Co-MP Challenge', zh: '红队 · 联席合伙人质询' },
+      stance: 'bear',
+      ko: `하방 시나리오(수요 -15%, 금리 +200bps)와 5년 후 실제 매수자(Exit Buyer) 리스트가 확인되기 전까지는 보수적 진입가를 유지해야 합니다.`,
+      en: `Maintain strict entry discipline until downside stress tests (-15% demand, +200bps debt) and realistic Year-5 exit buyers are verified.`,
+      zh: `在完成下行压力测试（需求下滑 15%、利率上行 200bps）及核实第五年真实买方前，必须坚守入场估值纪律。`
+    }
+  ];
+}
+
+function renderTeam() {
+  const members = ROSTER.members || [];
+  const depts = ROSTER.departments || [];
+  const whoLbl = w => ({ g: 'Gemini', c: 'Claude', m: 'Muse', a: t('team.humanBadge') }[w]);
+  const d = DEALS.find(x => x.id === $('#teamDeal').value) || DEALS[0];
+  if ($('#nbTeam')) $('#nbTeam').textContent = members.length;
+
+  // Deal badge & IC Debate Thread
+  if (d) {
+    $('#teamDealBadge').textContent = `${lblStruct(normStruct(d.structure))} · ${d.ticket ? fmtAmt(d.ticket) : 'TBD'} · ${lblPipe(d.stage || 'Sourcing')}`;
+    const baseMsgs = (IC_DEBATES.byDealId && IC_DEBATES.byDealId[d.id]) || buildFallbackDebate(d);
+    const mpLogs = (d.icLog || []).map(l => ({
+      memberId: 'mp-andy',
+      tag: { ko: `대표 파트너 · ${l.verdict}`, en: `MP Verdict · ${l.verdict}`, zh: `管理合伙人 · ${l.verdict}` },
+      stance: 'mp',
+      verdict: l.verdict,
+      date: l.date,
+      ko: l.text, en: l.text, zh: l.text
+    }));
+    const allMsgs = [...baseMsgs, ...mpLogs];
+    const stanceLbl = (st, v) => st === 'mp' ? (v || 'MP') : st === 'bull' ? t('team.stanceBull') : st === 'bear' ? t('team.stanceBear') : t('team.stanceNeutral');
+
+    $('#icThread').innerHTML = allMsgs.map(msg => {
+      const m = memberById(msg.memberId) || members[0];
+      return `<article class="ic-msg stance-${msg.stance}">
+        <div class="ic-msg-head">
+          <div class="agent-av dept-${m.dept}">${esc(m.initials)}</div>
+          <div>
+            <div style="font:600 13.5px/1.2 var(--sans)">${esc(m.name[LANG])} <span style="font-weight:400;color:var(--mute)">· ${esc(m.title[LANG])}</span></div>
+            <div style="font-size:11px;color:var(--mute);margin-top:2px">${esc(msg.tag[LANG])}${msg.date ? ` · ${esc(msg.date)}` : ''}</div>
+          </div>
+          <span class="ic-stance ${msg.stance}">${esc(stanceLbl(msg.stance, msg.verdict))}</span>
+        </div>
+        <p class="ic-msg-body">${esc(msg[LANG] || msg.ko)}</p>
+      </article>`;
+    }).join('');
+  } else {
+    $('#teamDealBadge').textContent = '–';
+    $('#icThread').innerHTML = `<div style="padding:20px;color:var(--mute)">${esc(t('dd.empty'))}</div>`;
+  }
+
+  // Right Column: Live Staff Agent Task Dispatch for selected deal
+  const ddState = (d && d.dd) || {};
+  $('#dispatchList').innerHTML = members.filter(m => !m.isHuman).map(m => {
+    const stList = (m.ddSteps || []).map(k => ddState[k] || 'todo');
+    const anyDone = stList.includes('done'), anyRun = stList.includes('running');
+    const stText = anyRun ? t('dd.running') : anyDone ? t('dd.done') : t('dd.todo');
+    return `<div class="dispatch-item">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0">
+        <div class="agent-av dept-${m.dept}" style="width:30px;height:30px;font-size:11px">${esc(m.initials)}</div>
+        <div style="min-width:0">
+          <div style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name[LANG])} <span class="who-badge ${m.engine}" style="margin:0 0 0 4px;padding:1px 6px;font-size:9.5px">${esc(whoLbl(m.engine))}</span></div>
+          <div style="font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.title[LANG])}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+        <span class="w-chip ${anyRun || anyDone ? 'burg' : ''}">${esc(stText)}</span>
+        <button type="button" class="w-btn sm pri" data-copy-agent="${esc(m.id)}">${esc(t('act.copyPrompt'))}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Department Filter Pills
+  $('#deptChips').innerHTML = [
+    `<button type="button" class="w-btn sm" data-dept="" aria-pressed="${TEAM_DEPT === ''}">${esc(t('filter.all'))} (${members.length})</button>`,
+    ...depts.map(dp => `<button type="button" class="w-btn sm" data-dept="${esc(dp.id)}" aria-pressed="${TEAM_DEPT === dp.id}">${esc(dp[LANG])}</button>`)
+  ].join('');
+
+  // 10-Person Organization Grid
+  const shown = members.filter(m => !TEAM_DEPT || m.dept === TEAM_DEPT);
+  $('#rosterGrid').innerHTML = shown.map(m => {
+    const isOpen = OPEN_AGENT_PROMPTS.has(m.id);
+    const fullPrompt = fillAgentPrompt(m.prompt, d);
+    return `<article class="roster-card ${m.dept === 'partners' ? 'is-partner' : ''}">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="agent-av dept-${m.dept}" style="width:42px;height:42px;font-size:14px">${esc(m.initials)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font:500 18px/1.15 var(--serif)">${esc(m.name[LANG])}</div>
+          <div style="font-size:12px;color:var(--mute);margin-top:2px">${esc(m.title[LANG])}</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        <span class="who-badge ${m.engine}" style="margin-top:0">${esc(whoLbl(m.engine))}</span>
+        <span class="w-chip">${esc(m.office)}</span>
+        ${(m.ddSteps || []).map(sk => { const step = DD.find(x => x.k === sk); return step ? `<span class="w-chip burg">${esc(step.t[LANG])}</span>` : ''; }).join('')}
+      </div>
+      <div style="font-size:12px;font-weight:500;color:var(--ink)">${esc(m.focus[LANG])}</div>
+      <ul class="roster-tasks">${(m.dailyTasks[LANG] || []).map(tk => `<li>${esc(tk)}</li>`).join('')}</ul>
+      ${isOpen ? `<div class="dd-prompt-box" style="margin-top:4px">${esc(fullPrompt)}</div>` : ''}
+      <div style="display:flex;gap:6px;margin-top:auto;padding-top:6px;flex-wrap:wrap">
+        <button type="button" class="w-btn sm" data-toggle-ap="${esc(m.id)}">${esc(t('team.viewAgent'))}</button>
+        <button type="button" class="w-btn sm pri" data-copy-agent="${esc(m.id)}">${esc(t('team.copyAgent'))}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
 function renderAll() {
   renderFrontArtifacts();
   renderCommand();
   renderFlow();
   renderPipeline();
   renderDD();
+  renderTeam();
   renderFundAndBench();
   renderNetwork();
 }
@@ -3568,9 +3944,61 @@ $('#ddRows').addEventListener('click', async e => {
   if (b.dataset.ddv) { const upd = { ...d, dd: { ...(d.dd || {}), [k]: b.dataset.ddv } }; delete upd.id; saveDeal(d.id, upd); }
 });
 
-['#simTicket', '#simMoic', '#simYears', '#simLev'].forEach(s => $(s).addEventListener('input', calcSim));
+$('#simTicket') && ['#simTicket', '#simMoic', '#simYears', '#simLev'].forEach(s => $(s).addEventListener('input', calcSim));
 $('#netChips').addEventListener('click', e => { const b = e.target.closest('button[data-nrole]'); if (!b) return; NET_ROLE = b.dataset.nrole; renderNetwork(); });
 $('#netQ').addEventListener('input', renderNetwork);
+
+// Team & IC Debate Room Events
+$('#teamDeal').addEventListener('change', renderTeam);
+$('#teamJumpDdBtn').addEventListener('click', () => {
+  const id = $('#teamDeal').value;
+  if (id) $('#ddDeal').value = id;
+  setWTab('dd');
+  renderDD();
+});
+$('#deptChips').addEventListener('click', e => {
+  const b = e.target.closest('button[data-dept]');
+  if (!b) return;
+  TEAM_DEPT = b.dataset.dept;
+  renderTeam();
+});
+$('#icVerdictBtns').addEventListener('click', e => {
+  const b = e.target.closest('button[data-verdict]');
+  if (!b) return;
+  IC_VERDICT = b.dataset.verdict;
+  $$('#icVerdictBtns button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.verdict === IC_VERDICT)));
+});
+$('#icForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const txt = $('#icInput').value.trim();
+  const d = DEALS.find(x => x.id === $('#teamDeal').value);
+  if (!txt || !d) return;
+  const upd = {
+    ...d,
+    icLog: [...(d.icLog || []), { verdict: IC_VERDICT, text: txt, date: new Date().toLocaleDateString('en-CA') }]
+  };
+  delete upd.id;
+  saveDeal(d.id, upd);
+  $('#icInput').value = '';
+  toast(t('team.logged'));
+});
+document.addEventListener('click', async e => {
+  const tog = e.target.closest('[data-toggle-ap]');
+  if (tog) {
+    const id = tog.dataset.toggleAp;
+    if (OPEN_AGENT_PROMPTS.has(id)) OPEN_AGENT_PROMPTS.delete(id); else OPEN_AGENT_PROMPTS.add(id);
+    renderTeam();
+    return;
+  }
+  const cpy = e.target.closest('[data-copy-agent]');
+  if (cpy) {
+    const m = memberById(cpy.dataset.copyAgent);
+    const d = DEALS.find(x => x.id === $('#teamDeal').value) || DEALS[0];
+    if (!m) return;
+    try { await navigator.clipboard.writeText(fillAgentPrompt(m.prompt, d)); toast(t('team.copiedAgent')); }
+    catch (err) { toast('Clipboard blocked'); }
+  }
+});
 
 // Subtle Hero Parallax on Translucent Burgundy Louvers
 $('#f-hero').addEventListener('mousemove', e => {
@@ -3627,9 +4055,11 @@ setMode(MODE);
     DEALS = DEALS.map(d => {
       const sd = seedById.get(d.id) || {};
       const fl = flowByTgt.get(d.name) || {};
+      const freshWeb = sd.website || fl.website || '';
+      const cleanOld = d.website && !/edgeprop\.sg\/property-news|cndc\.kr|ifez\.go\.kr/.test(d.website) ? d.website : '';
       return {
         ...d,
-        website: d.website || sd.website || fl.website || '',
+        website: freshWeb || cleanOld,
         name_en: d.name_en || sd.name_en || fl.target_en || '',
         name_zh: d.name_zh || sd.name_zh || fl.target_zh || ''
       };
