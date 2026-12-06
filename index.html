@@ -976,10 +976,38 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
   background: #080808;
   color: rgba(255, 255, 255, 0.55);
   border-top: 1px solid rgba(110, 13, 37, 0.45);
-  padding: 24px 0;
+  padding: 26px 0 30px;
   font-size: 12px;
 }
 .f-footer-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.f-disclosure {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+.f-disclosure-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 6px;
+}
+.f-disclosure-body {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.46);
+  max-width: 112ch;
+}
+.w-disclosure {
+  margin-top: 32px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+.w-disclosure .f-disclosure-title { color: var(--burg); }
+.w-disclosure .f-disclosure-body { color: var(--mute); }
 
 /* ==========================================================================
    WORKSPACE MODE — ACTUAL DAILY PE OPERATIONS PLATFORM
@@ -1652,12 +1680,18 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
     </section>
 
     <footer class="f-footer">
-      <div class="f-wrap f-footer-in">
-        <span style="display:inline-flex;align-items:center;gap:10px">
-          <svg width="20" height="20" aria-hidden="true"><use href="#igsLogoMark"/></svg>
-          <span>IGS PARTNERS · SEOUL · SINGAPORE</span>
-        </span>
-        <span data-i18n="front.disclaimer">Practice PE model fund &amp; research workstation · Not investment advice</span>
+      <div class="f-wrap">
+        <div class="f-footer-in">
+          <span style="display:inline-flex;align-items:center;gap:10px">
+            <svg width="20" height="20" aria-hidden="true"><use href="#igsLogoMark"/></svg>
+            <span>IGS PARTNERS · SEOUL · SINGAPORE</span>
+          </span>
+          <span data-i18n="front.disclaimer">Hypothetical PE model fund &amp; personal research workstation · Not investment advice</span>
+        </div>
+        <div class="f-disclosure" role="note" aria-label="Important Disclosure">
+          <div class="f-disclosure-title" data-i18n="disclosure.title">IMPORTANT DISCLOSURE</div>
+          <p class="f-disclosure-body" data-i18n="disclosure.body">IGS Partners and IGS Research represent a hypothetical private equity model fund and personal investment research platform created solely for educational, analytical, and portfolio demonstration purposes. IGS Partners is not a registered legal entity, licensed fund management company, or regulated investment adviser in any jurisdiction, does not manage third-party capital, and does not solicit or accept investments. Any references to fund size, strategy, team roles, investment committee deliberations, or transaction pipelines are illustrative simulations. Nothing on this website constitutes investment advice, an offer to sell, or a solicitation of an offer to buy any security or financial instrument.</p>
+        </div>
       </div>
     </footer>
   </div>
@@ -2001,6 +2035,10 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
           </div>
         </div>
       </section>
+      <footer class="w-disclosure" role="note" aria-label="Important Disclosure">
+        <div class="f-disclosure-title" data-i18n="disclosure.title">IMPORTANT DISCLOSURE</div>
+        <p class="f-disclosure-body" data-i18n="disclosure.body">IGS Partners and IGS Research represent a hypothetical private equity model fund and personal investment research platform created solely for educational, analytical, and portfolio demonstration purposes. IGS Partners is not a registered legal entity, licensed fund management company, or regulated investment adviser in any jurisdiction, does not manage third-party capital, and does not solicit or accept investments. Any references to fund size, strategy, team roles, investment committee deliberations, or transaction pipelines are illustrative simulations. Nothing on this website constitutes investment advice, an offer to sell, or a solicitation of an offer to buy any security or financial instrument.</p>
+      </footer>
     </div>
   </div>
 </div>
@@ -2083,7 +2121,9 @@ const I18N = {
     'front.founderName': '송인규 (In Gyu Song)',
     'front.founderRole': '대표 파트너 · AI 네이티브 리서치 스택',
     'tag.imm': 'IMM인베스트먼트 싱가포르',
-    'front.disclaimer': '모델 포트폴리오 및 리서치 전용 플랫폼 · 투자 권유가 아닙니다',
+    'front.disclaimer': '가상 모델 PE 펀드 및 개인 리서치 플랫폼 · 투자 권유가 아닙니다',
+    'disclosure.title': '중요 고지사항 (IMPORTANT DISCLOSURE)',
+    'disclosure.body': 'IGS Partners 및 IGS Research는 교육, 투자 분석 연습 및 개인 포트폴리오 시연 목적으로 구축된 가상의 사모펀드(PE) 모델 펀드 및 리서치 플랫폼입니다. IGS Partners는 어떠한 관할권에서도 등록·인가된 법인, 자산운용사 또는 투자자문업자가 아니며, 외부 자금을 운용하거나 투자자를 모집하지 않습니다. 본 웹사이트에 표기된 펀드 규모, 투자 전략, 조직 구성, 투자심의위원회(IC) 논의 및 딜 파이프라인은 모두 시뮬레이션 목적의 예시이며, 본 사이트의 어떠한 내용도 투자 권유, 자문 또는 금융상품 매매의 청약을 구성하지 않습니다.',
     'act.newDeal': '신규 딜',
     'act.addDeal': '파이프라인 추가',
     'act.addToPipe': '+ 파이프라인',
@@ -2260,7 +2300,9 @@ const I18N = {
     'front.founderName': 'In Gyu Song',
     'front.founderRole': 'Founder & Managing Partner · AI-Native Research Stack',
     'tag.imm': 'IMM Investment SG',
-    'front.disclaimer': 'Practice PE model fund & research workstation · Not investment advice',
+    'front.disclaimer': 'Hypothetical PE model fund & personal research workstation · Not investment advice',
+    'disclosure.title': 'IMPORTANT DISCLOSURE',
+    'disclosure.body': 'IGS Partners and IGS Research represent a hypothetical private equity model fund and personal investment research platform created solely for educational, analytical, and portfolio demonstration purposes. IGS Partners is not a registered legal entity, licensed fund management company, or regulated investment adviser in any jurisdiction, does not manage third-party capital, and does not solicit or accept investments. Any references to fund size, strategy, team roles, investment committee deliberations, or transaction pipelines are illustrative simulations. Nothing on this website constitutes investment advice, an offer to sell, or a solicitation of an offer to buy any security or financial instrument.',
     'act.newDeal': 'New Deal',
     'act.addDeal': 'Add to Pipeline',
     'act.addToPipe': '+ Pipeline',
@@ -2437,7 +2479,9 @@ const I18N = {
     'front.founderName': '宋仁逵 (In Gyu Song)',
     'front.founderRole': '创始管理合伙人 · AI 原生投研体系',
     'tag.imm': 'IMM Investment 新加坡',
-    'front.disclaimer': '模型基金与投研工作台 · 不构成任何投资建议',
+    'front.disclaimer': '虚拟私募股权模型基金与个人投研工作台 · 不构成任何投资建议',
+    'disclosure.title': '重要声明 (IMPORTANT DISCLOSURE)',
+    'disclosure.body': 'IGS Partners 与 IGS Research 系仅为教学研究、投资分析实践及个人作品展示目的而设立的虚拟私募股权（PE）模型基金与投研平台。IGS Partners 并非任何司法管辖区内注册或持牌的法律实体、基金管理人或投资顾问机构，不管理任何第三方资金，亦不面向公众或机构募集资金。本网站所展示的基金规模、投资策略、团队架构、投委会（IC）讨论及项目管线均为模拟演示内容；网站任何信息均不构成投资建议、要约或任何金融产品的买卖招揽。',
     'act.newDeal': '新增项目',
     'act.addDeal': '加入管线',
     'act.addToPipe': '+ 加入管线',
