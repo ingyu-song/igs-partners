@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120">
+  <!-- Pure White Institutional Ground -->
+  <rect width="420" height="120" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="418.5" height="118.5" fill="none" stroke="#E6E6E6" stroke-width="1.5"/>
+
+  <!-- Left Monogram Emblem (White ground, pure black typography, restrained burgundy accent) -->
+  <g transform="translate(24 20)">
+    <rect width="80" height="80" fill="#FFFFFF" stroke="#141414" stroke-width="1.4"/>
+    <!-- Subtle Burgundy Accent Bar (bottom edge) -->
+    <rect x="0" y="74.5" width="80" height="5.5" fill="#6E0D25"/>
+    <!-- Precision Architectural IGS Wordmark inside Emblem -->
+    <text x="40" y="47" text-anchor="middle" fill="#0A0A0A" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" letter-spacing="3.2">IGS</text>
+    <line x1="25" y1="56.5" x2="55" y2="56.5" stroke="#6E0D25" stroke-width="1.2"/>
+  </g>
+
+  <!-- Vertical Hairline Divider -->
+  <line x1="128" y1="30" x2="128" y2="90" stroke="#D9D9D9" stroke-width="1"/>
+
+  <!-- Institutional Wordmark -->
+  <g transform="translate(152 0)">
+    <text x="0" y="56" fill="#0A0A0A" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" letter-spacing="6">IGS</text>
+    <rect x="92" y="48.5" width="5.5" height="5.5" fill="#6E0D25"/>
+    <text x="108" y="54" fill="#1F1F1F" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" letter-spacing="5.2">PARTNERS</text>
+    <line x1="0" y1="69" x2="236" y2="69" stroke="#E8E8E8" stroke-width="1"/>
+    <line x1="0" y1="69" x2="36" y2="69" stroke="#6E0D25" stroke-width="2"/>
+    <text x="0" y="88" fill="#6B6B6B" font-family="Inter, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing="3.2">SEOUL  ·  SINGAPORE</text>
+  </g>
+</svg>

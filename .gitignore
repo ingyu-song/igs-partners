@@ -1,0 +1,15 @@
+# Private / local-only files (never publish to public GitHub)
+HANDOVER-gemini.md
+data/network.json
+dashboard/index.html
+dd/
+
+# Secrets & environment
+.env
+*.env
+
+# OS & Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
