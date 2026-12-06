@@ -954,6 +954,14 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
 
 /* Band 5: Minimalist Firm Stamp */
 .stamp-grid { display: grid; grid-template-columns: auto 1fr auto; gap: 32px; align-items: center; }
+.founder-portrait {
+  width: 98px;
+  aspect-ratio: 35 / 45;
+  flex-shrink: 0;
+  background: #FFFFFF url('assets/founder-ingyu-song.jpg') center top / cover no-repeat;
+  border: 1.5px solid #0A0A0A;
+  box-shadow: inset 0 -3px 0 var(--burg), 0 14px 30px rgba(10, 10, 10, 0.14);
+}
 .stamp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .stamp-tags span {
   font-size: 12px;
@@ -1155,6 +1163,14 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
   color: var(--ink);
 }
 .agent-av.dept-partners { background: #FFFFFF; color: #0A0A0A; border: 1.5px solid #0A0A0A; box-shadow: inset 0 -3px 0 var(--burg); }
+.agent-av.has-photo {
+  background: #FFFFFF url('assets/founder-ingyu-song.jpg') center top / cover no-repeat !important;
+  color: transparent !important;
+  border: 1.5px solid var(--burg) !important;
+  box-shadow: 0 6px 14px rgba(10, 10, 10, 0.16) !important;
+  aspect-ratio: 35 / 45;
+  height: auto !important;
+}
 .agent-av.dept-deal { background: #0A0A0A; color: #FFFFFF; border-color: #0A0A0A; }
 .agent-av.dept-research { background: var(--burg-14); color: var(--burg); border-color: rgba(110,13,37,0.45); }
 .agent-av.dept-ops { background: var(--burg); color: #FFFFFF; border-color: var(--burg); }
@@ -1608,7 +1624,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
       <div class="band-watermark" aria-hidden="true">IGS</div>
       <div class="f-wrap">
         <div class="stamp-grid">
-          <svg width="96" height="96" style="box-shadow:0 12px 28px rgba(10,10,10,0.10)" aria-hidden="true"><use href="#igsLogoMark"/></svg>
+          <div class="founder-portrait" role="img" aria-label="In Gyu Song — Founder &amp; Managing Partner, IGS Partners"></div>
           <div>
             <div class="f-kicker" data-i18n="front.firmKicker">04 · Governance</div>
             <h2 class="f-h2" style="font-size:clamp(26px,3vw,40px)" data-i18n="front.founderName">In Gyu Song</h2>
@@ -3800,7 +3816,7 @@ function renderTeam() {
       const m = memberById(msg.memberId) || members[0];
       return `<article class="ic-msg stance-${msg.stance}">
         <div class="ic-msg-head">
-          <div class="agent-av dept-${m.dept}">${esc(m.initials)}</div>
+          <div class="agent-av dept-${m.dept}${m.id === 'mp-andy' ? ' has-photo' : ''}">${esc(m.initials)}</div>
           <div>
             <div style="font:600 13.5px/1.2 var(--sans)">${esc(m.name[LANG])} <span style="font-weight:400;color:var(--mute)">· ${esc(m.title[LANG])}</span></div>
             <div style="font-size:11px;color:var(--mute);margin-top:2px">${esc(msg.tag[LANG])}${msg.date ? ` · ${esc(msg.date)}` : ''}</div>
@@ -3849,7 +3865,7 @@ function renderTeam() {
     const fullPrompt = fillAgentPrompt(m.prompt, d);
     return `<article class="roster-card ${m.dept === 'partners' ? 'is-partner' : ''}">
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="agent-av dept-${m.dept}" style="width:42px;height:42px;font-size:14px">${esc(m.initials)}</div>
+        <div class="agent-av dept-${m.dept}${m.id === 'mp-andy' ? ' has-photo' : ''}" style="width:${m.id === 'mp-andy' ? '48px' : '42px'};height:42px;font-size:14px">${esc(m.initials)}</div>
         <div style="flex:1;min-width:0">
           <div style="font:500 18px/1.15 var(--serif)">${esc(m.name[LANG])}</div>
           <div style="font-size:12px;color:var(--mute);margin-top:2px">${esc(m.title[LANG])}</div>
