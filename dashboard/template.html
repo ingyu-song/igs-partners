@@ -747,6 +747,100 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
 .sleeve-val { margin-left: auto; font: 500 15px/1 var(--serif); color: #0A0A0A; }
 .sleeve-pct { font-size: 11px; color: #6B6B6B; width: 32px; text-align: right; }
 
+/* Multi-Strategy Platform Strip (PE Core · GE/VC · Infra · Public Equities) */
+.strat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.strat-card {
+  border: 1px solid rgba(10, 10, 10, 0.14);
+  border-top: 3px solid #0A0A0A;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(8px);
+  padding: 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.strat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--burg);
+  box-shadow: 0 12px 26px rgba(110, 13, 37, 0.10);
+}
+.strat-card.is-core {
+  border-top-color: var(--burg);
+  background: linear-gradient(160deg, rgba(110, 13, 37, 0.05) 0%, rgba(255, 255, 255, 0.94) 65%);
+}
+.strat-card.is-liquid {
+  border-top-color: var(--burg-bright);
+  background: #0A0A0A;
+  color: #FFFFFF;
+}
+.strat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.strat-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--burg);
+}
+.strat-card.is-liquid .strat-num { color: #F08DA4; }
+.strat-wt {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border: 1px solid rgba(10, 10, 10, 0.16);
+  background: #FAFAFA;
+  color: #1A1A1A;
+}
+.strat-card.is-core .strat-wt {
+  border-color: rgba(110, 13, 37, 0.36);
+  background: var(--burg-08);
+  color: var(--burg);
+}
+.strat-card.is-liquid .strat-wt {
+  border-color: rgba(240, 141, 164, 0.45);
+  background: rgba(110, 13, 37, 0.55);
+  color: #FFFFFF;
+}
+.strat-title {
+  margin: 2px 0 0;
+  font: 500 20px/1.15 var(--serif);
+  color: #0A0A0A;
+}
+.strat-card.is-liquid .strat-title { color: #FFFFFF; }
+.strat-desc {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.55;
+  color: #4D4D4D;
+}
+.strat-card.is-liquid .strat-desc { color: rgba(255, 255, 255, 0.72); }
+.strat-link {
+  margin-top: auto;
+  padding-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #F6A5B8;
+  text-decoration: none;
+}
+.strat-link:hover { color: #FFFFFF; text-decoration: underline; }
+@media (max-width: 1020px) { .strat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .strat-grid { grid-template-columns: 1fr; } }
+
 /* Live Match Strip inside Ring Card */
 .ring-live-strip {
   display: flex;
@@ -1494,6 +1588,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
         </div>
         <div class="f-top-right">
           <a href="https://ingyu-song.github.io/igs-research/" class="btn-ghost-w" style="padding:7px 13px;font-size:11px" target="_blank" rel="noopener">IGS Research ↗</a>
+          <a href="https://ingyu-song.github.io/stock-analysis/" class="btn-ghost-w" style="padding:7px 13px;font-size:11px" target="_blank" rel="noopener">IGS Equities ↗</a>
           <div class="pill-lang-inline" role="group" aria-label="Language switcher">
             <button type="button" data-lang="ko" aria-pressed="true">KO</button>
             <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -1517,6 +1612,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
           </button>
           <a class="btn-ghost-w" href="#f-pulse" data-i18n="front.ctaRadar">Live Deal Radar</a>
           <a class="btn-ghost-w" href="https://ingyu-song.github.io/igs-research/" target="_blank" rel="noopener"><span data-i18n="front.research">Research</span> ↗</a>
+          <a class="btn-ghost-w" href="https://ingyu-song.github.io/stock-analysis/" target="_blank" rel="noopener"><span data-i18n="front.equities">Public Equities</span> ↗</a>
         </div>
         <div class="hero-skyline-ctrl" role="group" aria-label="Skyline backdrop switcher">
           <button type="button" class="sky-btn active" data-set-sky="seoul"><i></i><span>01 · SEOUL</span></button>
@@ -1548,6 +1644,8 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
           </div>
           <span class="f-meta-pill" data-i18n="front.capPill">6–10 Positions · 200억 Cap</span>
         </div>
+
+        <div class="strat-grid" id="stratGrid"></div>
 
         <div class="arch-grid">
           <!-- Interactive SVG Allocation Ring + Live Match Readout -->
@@ -1867,6 +1965,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <div style="display:flex;gap:4px" id="resFilterBtns"></div>
               <a href="https://ingyu-song.github.io/igs-research/" target="_blank" rel="noopener" class="w-btn pri sm" data-i18n="res.openSite">Open IGS Research ↗</a>
+              <a href="https://ingyu-song.github.io/stock-analysis/" target="_blank" rel="noopener" class="w-btn sm" data-i18n="res.openEquities">IGS Equities ↗</a>
             </div>
           </div>
           <div class="df-grid" id="resCatalogGrid"></div>
@@ -2084,9 +2183,11 @@ const I18N = {
     'util.import': '불러오기',
     'front.openWork': '실무 모드',
     'front.research': '리서치',
-    'front.eyebrow': 'Fund I · 1,000억 모델 PE 플랫폼',
+    'front.equities': '상장주식',
+    'res.openEquities': 'IGS Equities ↗',
+    'front.eyebrow': 'Fund I · 1,000억 멀티전략 PE 플랫폼',
     'front.heroHtml': '<em>휴식</em>의 자본.',
-    'front.sub': '1,000억 KRW · 한국 및 APAC 호스피탈리티·레저 PE',
+    'front.sub': '1,000억 KRW · PE 바이아웃 중심 · 그로스·VC · 인프라 · 상장주식 슬리브',
     'front.ctaWork': '실무 워크스페이스 열기',
     'front.ctaRadar': '실시간 딜 레이더',
     'kpi.fundVal': '1,000억',
@@ -2263,9 +2364,11 @@ const I18N = {
     'util.import': 'Import JSON',
     'front.openWork': 'Workspace',
     'front.research': 'Research',
-    'front.eyebrow': 'Fund I · ₩100B KRW Model PE Platform',
+    'front.equities': 'Public Equities',
+    'res.openEquities': 'IGS Equities ↗',
+    'front.eyebrow': 'Fund I · ₩100B KRW Multi-Strategy PE Platform',
     'front.heroHtml': 'Capital for <em>Rest</em>.',
-    'front.sub': '₩100B KRW · Korea & APAC Hospitality & Leisure PE',
+    'front.sub': '₩100B KRW · Flagship Private Equity · Growth & VC · Infrastructure · Public Equities Sleeve',
     'front.ctaWork': 'Enter Operations Workspace',
     'front.ctaRadar': 'Live Deal Radar',
     'kpi.fundVal': '₩100B',
@@ -2442,9 +2545,11 @@ const I18N = {
     'util.import': '导入 JSON',
     'front.openWork': '进入工作台',
     'front.research': '研究报告',
-    'front.eyebrow': '一期基金 · 1,000亿韩元模型私募平台',
+    'front.equities': '二级股票',
+    'res.openEquities': 'IGS Equities ↗',
+    'front.eyebrow': '一期基金 · 1,000亿韩元多策略私募平台',
     'front.heroHtml': '<em>休憩</em>资本。',
-    'front.sub': '1,000亿韩元 · 韩国及亚太酒店与休闲私募股权',
+    'front.sub': '1,000亿韩元 · 私募并购(PE)为主 · 成长/VC · 基础设施 · 二级市场股票小额配置',
     'front.ctaWork': '进入实务工作台',
     'front.ctaRadar': '实时项目雷达',
     'kpi.fundVal': '1,000亿',
@@ -2610,15 +2715,49 @@ const SECTOR_L = {
   'Hotels & Villas':   { ko: '호텔 · 프라이빗 빌라', en: 'Hotels & Villas', zh: '酒店与私密别墅' },
   'F&B Chains':        { ko: 'F&B 체인',     en: 'F&B Chains',        zh: '连锁餐饮' },
   'Infrastructure':    { ko: '인프라',       en: 'Infrastructure',    zh: '基础设施' },
+  'Public Equities':   { ko: '상장주식 (Liquid)', en: 'Public Equities', zh: '二级市场股票' },
   'Reserve & fees':    { ko: '유보금 · 보수', en: 'Reserve & Fees',   zh: '预留与费用' }
 };
 
+const PLATFORM_STRATEGIES = [
+  {
+    num: '01 · FLAGSHIP',
+    wt:  { ko: '핵심 · ~60%', en: 'Core · ~60%', zh: '核心 · ~60%' },
+    title: { ko: '프라이빗 에쿼티 (PE)', en: 'Private Equity', zh: '私募股权并购 (PE)' },
+    desc:  { ko: '한국·APAC 호스피탈리티, 레저 및 실물 기반 운영 기업의 경영권 바이아웃과 운영 밸류업.', en: 'Flagship control buyouts and operational value-add across Korea & APAC hospitality, leisure, and real-asset operators.', zh: '聚焦韩国及亚太酒店、休闲与实体运营企业的控股并购及投后精细化运营提升。' },
+    cls: 'is-core'
+  },
+  {
+    num: '02 · GROWTH & VC',
+    wt:  { ko: '성장 · ~15%', en: 'Growth · ~15%', zh: '成长 · ~15%' },
+    title: { ko: '그로스 에쿼티 · VC', en: 'Growth Equity & VC', zh: '成长期股权与 VC' },
+    desc:  { ko: '차세대 라이프스타일 브랜드, 멤버십 플랫폼 및 테크 기반 오퍼레이터에 대한 선별적 소수지분·벤처 투자.', en: 'Selective minority growth and venture capital backing category-defining lifestyle brands and tech-enabled operators.', zh: '面向新一代生活方式品牌、会员制平台及科技赋能运营方的精选少数股权与风险投资。' },
+    cls: ''
+  },
+  {
+    num: '03 · REAL ASSETS',
+    wt:  { ko: '실물 · ~15%', en: 'Real Assets · ~15%', zh: '基建 · ~15%' },
+    title: { ko: '인프라스트럭처 (Infra)', en: 'Infrastructure', zh: '基础设施 (Infra)' },
+    desc:  { ko: '안정적 현금흐름을 창출하는 물리적 인프라 및 레저·호스피탈리티 인접 실물 자산 투자.', en: 'Cash-yielding physical infrastructure and hospitality-adjacent real assets offering inflation-linked downside protection.', zh: '投资具备稳定现金流与抗通胀属性的基础设施及休闲文旅配套实体资产。' },
+    cls: ''
+  },
+  {
+    num: '04 · LIQUID SLEEVE',
+    wt:  { ko: '소액 슬리브 · ~10%', en: 'Small Sleeve · ~10%', zh: '小额配置 · ~10%' },
+    title: { ko: '퍼블릭 에쿼티 (상장주식)', en: 'Public Equities', zh: '二级市场股票' },
+    desc:  { ko: '펀더멘털 롱/숏 종목 분석, 상장 PIPE 및 액티브 리퀴드 운용 — IGS Stock Analysis와 직접 연동.', en: 'Concentrated fundamental stock analysis, listed PIPEs, and tactical liquid exposure — powered by IGS Stock Analysis.', zh: '基于深度基本面的精选个股研究、上市 PIPE 及灵活流动性配置，直连 IGS 股票分析平台。' },
+    cls: 'is-liquid',
+    url: 'https://ingyu-song.github.io/stock-analysis/',
+    cta: { ko: 'IGS Equities (주식 분석) 열기 ↗', en: 'Open IGS Equities ↗', zh: '进入 IGS 股票分析平台 ↗' }
+  }
+];
+
 const STRUCTS = ['Buyout', 'Growth equity / VC', 'PIPE', 'Co-invest'];
 const STRUCT_L = {
-  'Buyout':             { ko: '바이아웃',     en: 'Buyout',            zh: '控股并购',   eg: { ko: '라한호텔 · 골프장', en: 'Regional hotel · Golf CC', zh: '区域酒店 · 球场' } },
+  'Buyout':             { ko: 'PE 바이아웃',  en: 'PE Buyout',         zh: 'PE 控股并购', eg: { ko: '라한호텔 · 골프장', en: 'Regional hotel · Golf CC', zh: '区域酒店 · 球场' } },
   'Growth equity / VC': { ko: '그로스 / VC',  en: 'Growth / VC',       zh: '成长期 / VC', eg: { ko: '빌라 모자이크 (MZQ)', en: 'Villa MOZAIQ', zh: 'Villa MOZAIQ' } },
-  'PIPE':               { ko: 'PIPE',         en: 'PIPE',              zh: '定增 / PIPE', eg: { ko: '상장 리츠 · CB', en: 'Listed Hotel REIT', zh: '上市酒店 REITs' } },
-  'Co-invest':          { ko: '공동투자',     en: 'Co-invest',         zh: '联合投资',   eg: { ko: '2,000억+ 대형 딜', en: '₩200B+ Club Deal', zh: '2,000亿+ 联合项目' } }
+  'PIPE':               { ko: 'PIPE · 상장주식', en: 'PIPE / Public Eq.', zh: 'PIPE / 二级股票', eg: { ko: '상장 리츠 · 펀더멘털 주식', en: 'Listed REIT · Equities', zh: '上市 REITs · 精选个股' } },
+  'Co-invest':          { ko: '공동투자 · 인프라', en: 'Co-invest / Infra', zh: '联合投资 / 基建', eg: { ko: '2,000억+ 대형 · 인프라', en: '₩200B+ Club · Infra', zh: '2,000亿+ 联合 / 基建' } }
 };
 const normStruct = s => /growth|minority|venture|vc/i.test(s || '') ? 'Growth equity / VC' : (STRUCTS.includes(s) ? s : 'Buyout');
 
@@ -2657,10 +2796,11 @@ const ROLE_L = {
 const SLEEVES = [
   { k: 'Spa & Wellness',    a: 200, c: '#6E0D25' },
   { k: 'Golf & Membership', a: 200, c: 'rgba(110, 13, 37, 0.72)' },
-  { k: 'Hotels & Villas',   a: 200, c: 'rgba(110, 13, 37, 0.45)' },
+  { k: 'Hotels & Villas',   a: 150, c: 'rgba(110, 13, 37, 0.45)' },
   { k: 'Infrastructure',    a: 150, c: '#121212' },
-  { k: 'Reserve & fees',    a: 150, c: '#666666' },
-  { k: 'F&B Chains',        a: 100, c: '#C2C2C2' }
+  { k: 'F&B Chains',        a: 100, c: '#4A4A4A' },
+  { k: 'Public Equities',   a: 100, c: '#981B39', url: 'https://ingyu-song.github.io/stock-analysis/' },
+  { k: 'Reserve & fees',    a: 100, c: '#B8B8B8' }
 ];
 
 /* Benchmarks: Korea + 2 Singapore PE Houses + Global */
@@ -2832,7 +2972,7 @@ const SECTOR_CARDS = [
     </svg>`
   },
   {
-    k: 'Hotels & Villas', badge: { ko: '200억', en: '₩20B', zh: '200亿' },
+    k: 'Hotels & Villas', badge: { ko: '150억', en: '₩15B', zh: '150亿' },
     title: { ko: '호텔 · 리조트', en: 'Hotels & Resorts', zh: '酒店与度假村' },
     tags: { ko: ['라한호텔', '분리 매각', '리브랜딩'], en: ['Lahan Split', 'Regional', 'Rebrand'], zh: ['Lahan分拆', '单店并购', '品牌重塑'] },
     svg: `<svg viewBox="0 0 400 250" aria-hidden="true">
@@ -3260,6 +3400,21 @@ function renderFrontArtifacts() {
   const fit8 = G.filter(g => g.fit >= 8);
   $('#fHeroLeads').textContent = fit8.length;
 
+  // 0. Multi-Strategy Platform Strip (PE Core · GE/VC · Infra · Public Equities)
+  if ($('#stratGrid')) {
+    $('#stratGrid').innerHTML = PLATFORM_STRATEGIES.map(st => `
+      <article class="strat-card ${st.cls}">
+        <div class="strat-head">
+          <span class="strat-num">${esc(st.num)}</span>
+          <span class="strat-wt">${esc(st.wt[LANG])}</span>
+        </div>
+        <h3 class="strat-title">${esc(st.title[LANG])}</h3>
+        <p class="strat-desc">${esc(st.desc[LANG])}</p>
+        ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener" class="strat-link">${esc(st.cta[LANG])}</a>` : ''}
+      </article>
+    `).join('');
+  }
+
   // 1. Interactive SVG Capital Ring
   const r = 80, cx = 110, cy = 110, circ = 2 * Math.PI * r;
   let offset = 0;
@@ -3295,9 +3450,11 @@ function renderFrontArtifacts() {
       $('#ringLbl').textContent = `${lblSector(s.k)} · ${s.a / 10}%`;
       const matches = G.filter(g => g.sector === s.k);
       const topHit = matches[0];
-      $('#ringMatchText').innerHTML = matches.length
-        ? `<strong>${matches.length}</strong> ${esc(lblSector(s.k))} · ${esc(gTarget(topHit))} (${topHit.fit}/10)`
-        : `${esc(lblSector(s.k))} · ${esc(fmtAmt(s.a))}`;
+      $('#ringMatchText').innerHTML = s.url
+        ? `<strong>${esc(lblSector(s.k))}</strong> · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--burg);font-weight:600;text-decoration:underline">IGS Equities (Stock Analysis) ↗</a>`
+        : matches.length
+          ? `<strong>${matches.length}</strong> ${esc(lblSector(s.k))} · ${esc(gTarget(topHit))} (${topHit.fit}/10)`
+          : `${esc(lblSector(s.k))} · ${esc(fmtAmt(s.a))}`;
     } else {
       $('#ringVal').textContent = t('kpi.fundVal');
       $('#ringLbl').textContent = 'Fund I';
