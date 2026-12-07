@@ -1588,7 +1588,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
         </div>
         <div class="f-top-right">
           <a href="https://ingyu-song.github.io/igs-research/" class="btn-ghost-w" style="padding:7px 13px;font-size:11px" target="_blank" rel="noopener">IGS Research ↗</a>
-          <a href="https://ingyu-song.github.io/stock-analysis/" class="btn-ghost-w" style="padding:7px 13px;font-size:11px" target="_blank" rel="noopener">IGS Equities ↗</a>
+          <a href="https://ingyu-song.github.io/igs-equities/" class="btn-ghost-w" style="padding:7px 13px;font-size:11px" target="_blank" rel="noopener">IGS Equities ↗</a>
           <div class="pill-lang-inline" role="group" aria-label="Language switcher">
             <button type="button" data-lang="ko" aria-pressed="true">KO</button>
             <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -1612,7 +1612,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
           </button>
           <a class="btn-ghost-w" href="#f-pulse" data-i18n="front.ctaRadar">Live Deal Radar</a>
           <a class="btn-ghost-w" href="https://ingyu-song.github.io/igs-research/" target="_blank" rel="noopener"><span data-i18n="front.research">Research</span> ↗</a>
-          <a class="btn-ghost-w" href="https://ingyu-song.github.io/stock-analysis/" target="_blank" rel="noopener"><span data-i18n="front.equities">Public Equities</span> ↗</a>
+          <a class="btn-ghost-w" href="https://ingyu-song.github.io/igs-equities/" target="_blank" rel="noopener"><span data-i18n="front.equities">Public Equities</span> ↗</a>
         </div>
         <div class="hero-skyline-ctrl" role="group" aria-label="Skyline backdrop switcher">
           <button type="button" class="sky-btn active" data-set-sky="seoul"><i></i><span>01 · SEOUL</span></button>
@@ -1967,7 +1967,7 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               <div style="display:flex;gap:4px" id="resFilterBtns"></div>
               <a href="https://ingyu-song.github.io/igs-research/" target="_blank" rel="noopener" class="w-btn pri sm" data-i18n="res.openSite">Open IGS Research ↗</a>
-              <a href="https://ingyu-song.github.io/stock-analysis/" target="_blank" rel="noopener" class="w-btn sm" data-i18n="res.openEquities">IGS Equities ↗</a>
+              <a href="https://ingyu-song.github.io/igs-equities/" target="_blank" rel="noopener" class="w-btn sm" data-i18n="res.openEquities">IGS Equities ↗</a>
             </div>
           </div>
           <div class="df-grid" id="resCatalogGrid"></div>
@@ -2750,10 +2750,10 @@ const PLATFORM_STRATEGIES = [
     num: '04 · LIQUID SLEEVE',
     wt:  { ko: '소액 슬리브 · ~10%', en: 'Small Sleeve · ~10%', zh: '小额配置 · ~10%' },
     title: { ko: '퍼블릭 에쿼티 (상장주식)', en: 'Public Equities', zh: '二级市场股票' },
-    desc:  { ko: '펀더멘털 롱/숏 종목 분석, 상장 PIPE 및 액티브 리퀴드 운용 — IGS Stock Analysis와 직접 연동.', en: 'Concentrated fundamental stock analysis, listed PIPEs, and tactical liquid exposure — powered by IGS Stock Analysis.', zh: '基于深度基本面的精选个股研究、上市 PIPE 及灵活流动性配置，直连 IGS 股票分析平台。' },
+    desc:  { ko: '펀더멘털 롱/숏 종목 분석, 상장 PIPE 및 액티브 리퀴드 운용 — IGS Equities와 직접 연동.', en: 'Concentrated fundamental stock analysis, listed PIPEs, and tactical liquid exposure — powered by IGS Equities.', zh: '基于深度基本面的精选个股研究、上市 PIPE 及灵活流动性配置，直连 IGS Equities 平台。' },
     cls: 'is-liquid',
-    url: 'https://ingyu-song.github.io/stock-analysis/',
-    cta: { ko: 'IGS Equities (주식 분석) 열기 ↗', en: 'Open IGS Equities ↗', zh: '进入 IGS 股票分析平台 ↗' }
+    url: 'https://ingyu-song.github.io/igs-equities/',
+    cta: { ko: 'IGS Equities 열기 ↗', en: 'Open IGS Equities ↗', zh: '进入 IGS Equities ↗' }
   }
 ];
 
@@ -2804,7 +2804,7 @@ const SLEEVES = [
   { k: 'Hotels & Villas',   a: 150, c: 'rgba(110, 13, 37, 0.45)' },
   { k: 'Infrastructure',    a: 150, c: '#121212' },
   { k: 'F&B Chains',        a: 100, c: '#4A4A4A' },
-  { k: 'Public Equities',   a: 100, c: '#981B39', url: 'https://ingyu-song.github.io/stock-analysis/' },
+  { k: 'Public Equities',   a: 100, c: '#981B39', url: 'https://ingyu-song.github.io/igs-equities/' },
   { k: 'Reserve & fees',    a: 100, c: '#B8B8B8' }
 ];
 
@@ -3456,7 +3456,7 @@ function renderFrontArtifacts() {
       const matches = G.filter(g => g.sector === s.k);
       const topHit = matches[0];
       $('#ringMatchText').innerHTML = s.url
-        ? `<strong>${esc(lblSector(s.k))}</strong> · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--burg);font-weight:600;text-decoration:underline">IGS Equities (Stock Analysis) ↗</a>`
+        ? `<strong>${esc(lblSector(s.k))}</strong> · <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--burg);font-weight:600;text-decoration:underline">IGS Equities ↗</a>`
         : matches.length
           ? `<strong>${matches.length}</strong> ${esc(lblSector(s.k))} · ${esc(gTarget(topHit))} (${topHit.fit}/10)`
           : `${esc(lblSector(s.k))} · ${esc(fmtAmt(s.a))}`;
