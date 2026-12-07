@@ -2748,12 +2748,13 @@ const PLATFORM_STRATEGIES = [
   },
   {
     num: '04 · LIQUID SLEEVE',
-    wt:  { ko: '소액 슬리브 · ~10%', en: 'Small Sleeve · ~10%', zh: '小额配置 · ~10%' },
+    wt:  { ko: '실운용 · 상장주식', en: 'Live Book · Equities', zh: '实盘 · 二级股票' },
     title: { ko: '퍼블릭 에쿼티 (상장주식)', en: 'Public Equities', zh: '二级市场股票' },
-    desc:  { ko: '펀더멘털 롱/숏 종목 분석, 상장 PIPE 및 액티브 리퀴드 운용 — IGS Equities와 직접 연동.', en: 'Concentrated fundamental stock analysis, listed PIPEs, and tactical liquid exposure — powered by IGS Equities.', zh: '基于深度基本面的精选个股研究、上市 PIPE 及灵活流动性配置，直连 IGS Equities 平台。' },
+    desc:  { ko: '펀더멘털 롱/숏 종목 분석, 상장 PIPE 및 실제 상장주식 운용 — IGS Equities 대외 대시보드와 실시간 연동.', en: 'Concentrated fundamental stock analysis, listed PIPEs, and live public equities book — powered by IGS Equities.', zh: '基于深度基本面的精选个股研究、上市 PIPE 及二级市场实盘配置，实时同步 IGS Equities 仪表盘。' },
     cls: 'is-liquid',
     url: 'https://ingyu-song.github.io/igs-equities/',
-    cta: { ko: 'IGS Equities 열기 ↗', en: 'Open IGS Equities ↗', zh: '进入 IGS Equities ↗' }
+    cta: { ko: 'IGS Equities 열기 ↗', en: 'Open IGS Equities ↗', zh: '进入 IGS Equities ↗' },
+    liveWtId: 'stratLiveEqWt'
   }
 ];
 
@@ -3411,13 +3412,19 @@ function renderFrontArtifacts() {
       <article class="strat-card ${st.cls}">
         <div class="strat-head">
           <span class="strat-num">${esc(st.num)}</span>
-          <span class="strat-wt">${esc(st.wt[LANG])}</span>
+          <span class="strat-wt"${st.liveWtId ? ` id="${st.liveWtId}"` : ''}>${esc(st.wt[LANG])}</span>
         </div>
         <h3 class="strat-title">${esc(st.title[LANG])}</h3>
         <p class="strat-desc">${esc(st.desc[LANG])}</p>
         ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener" class="strat-link">${esc(st.cta[LANG])}</a>` : ''}
       </article>
     `).join('');
+    if (window.__LIVE_EQ_SUMMARY && $('#stratLiveEqWt')) {
+      const aum = window.__LIVE_EQ_SUMMARY.totalAUM;
+      $('#stratLiveEqWt').textContent = LANG === 'ko'
+        ? `실운용 · ${aum >= 1e8 ? (aum / 1e8).toFixed(2) + '억' : Math.round(aum / 1e4).toLocaleString('en-US') + '만원'}`
+        : `Live · ₩${(aum / 1e6).toFixed(1)}M`;
+    }
   }
 
   // 1. Interactive SVG Capital Ring
@@ -4483,6 +4490,11 @@ setMode(MODE);
     }
   });
 })();
+
+fetch('https://ingyu-song.github.io/stock-analysis/data/public-summary.json', { cache: 'no-store' })
+  .then(r => r.ok ? r.json() : null)
+  .then(s => { if (s && s.totalAUM != null) { window.__LIVE_EQ_SUMMARY = s; renderFront(); } })
+  .catch(() => {});
 }
 </script>
 </body>
