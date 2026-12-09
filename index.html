@@ -4034,7 +4034,7 @@ function renderTeam() {
 
     const AVATAR_BASE = location.pathname.includes('/dashboard/') ? 'assets/' : 'dashboard/assets/';
     const memberPhotoStyle = (m) => {
-      const file = m.id === 'mp-andy' ? 'founder-ingyu-song.jpg' : `avatars/${m.id}.jpg?v=3`;
+      const file = m.id === 'mp-andy' ? 'founder-ingyu-song.jpg' : `avatars/${m.id}.jpg?v=4`;
       return `background-image:url('${AVATAR_BASE}${file}')`;
     };
 
@@ -4059,7 +4059,7 @@ function renderTeam() {
 
   const AVATAR_BASE_TEAM = location.pathname.includes('/dashboard/') ? 'assets/' : 'dashboard/assets/';
   const teamPhotoStyle = (m) => {
-    const file = m.id === 'mp-andy' ? 'founder-ingyu-song.jpg' : `avatars/${m.id}.jpg?v=3`;
+    const file = m.id === 'mp-andy' ? 'founder-ingyu-song.jpg' : `avatars/${m.id}.jpg?v=4`;
     return `background-image:url('${AVATAR_BASE_TEAM}${file}')`;
   };
 
