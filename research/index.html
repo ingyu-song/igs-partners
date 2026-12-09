@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGS Partners · Research</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Crect x='1' y='1' width='62' height='62' fill='none' stroke='%23141414' stroke-width='2'/%3E%3Crect x='0' y='58' width='64' height='6' fill='%236E0D25'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%230A0A0A' font-family='Georgia,serif' font-size='21' font-weight='600' letter-spacing='2'%3EIGS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --burg: #6E0D25;
+  --burg-bright: #981B39;
+  --burg-08: rgba(110, 13, 37, 0.08);
+  --burg-18: rgba(110, 13, 37, 0.18);
+  --ink: #0A0A0A;
+  --mute: #666666;
+  --line: rgba(10, 10, 10, 0.12);
+  --serif: "Cormorant Garamond", "Noto Serif KR", "Noto Serif SC", Georgia, serif;
+  --sans: "Inter", "Noto Sans KR", "Noto Sans SC", -apple-system, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: #FFFFFF;
+  color: var(--ink);
+  font: 400 14.5px/1.6 var(--sans);
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.78) 55%, rgba(110,13,37,0.08) 100%),
+    url('../dashboard/assets/monochrome-facade.jpg');
+  background-size: 100% 100%, cover;
+  background-attachment: scroll, fixed;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: clamp(20px, 4.5vw, 56px); }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(10, 10, 10, 0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(152, 27, 57, 0.40);
+  color: #FFFFFF;
+}
+.topbar-in {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding-block: 14px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-txt strong { font: 500 17px/1 var(--serif); letter-spacing: 0.18em; }
+.brand-txt span { font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.65; margin-left: 8px; }
+.top-right { display: flex; align-items: center; gap: 10px; }
+.lang-bar { display: inline-flex; border: 1px solid rgba(255,255,255,0.22); }
+.lang-bar button {
+  background: transparent; border: 0; color: rgba(255,255,255,0.62);
+  padding: 5px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+}
+.lang-bar button[aria-pressed="true"] { background: rgba(110,13,37,0.88); color: #FFFFFF; }
+.btn-top {
+  padding: 6px 13px; border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.06); color: #FFFFFF;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.btn-top:hover { background: rgba(110,13,37,0.75); border-color: rgba(255,255,255,0.55); }
+
+/* Hero */
+.hero {
+  background-color: #080808;
+  color: #FFFFFF;
+  background-image:
+    linear-gradient(108deg, rgba(6,6,7,0.92) 0%, rgba(16,6,9,0.74) 48%, rgba(110,13,37,0.44) 100%),
+    url('../dashboard/assets/seoul-night.jpg');
+  background-size: 100% 100%, cover;
+  background-position: center, center 45%;
+  padding-block: clamp(54px, 7vw, 96px);
+  border-bottom: 1px solid rgba(152,27,57,0.45);
+}
+.kicker {
+  display: inline-block;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 5px 12px; border: 1px solid rgba(180,56,85,0.55);
+  background: rgba(110,13,37,0.32); color: rgba(255,255,255,0.88);
+  margin-bottom: 16px;
+}
+.hero h1 { font: 300 clamp(36px, 5vw, 66px)/1.02 var(--serif); margin: 0 0 14px; letter-spacing: -0.02em; }
+.hero p { margin: 0; max-width: 58ch; color: rgba(255,255,255,0.72); font-size: 15px; }
+
+/* Filters & Cards */
+.main { padding-block: 44px 80px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.f-btn {
+  padding: 7px 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.88);
+  color: var(--ink); font-size: 12px; font-weight: 500; transition: all 0.18s var(--ease);
+}
+.f-btn:hover { border-color: var(--burg); color: var(--burg); }
+.f-btn[aria-pressed="true"] { background: var(--burg); border-color: var(--burg); color: #FFFFFF; }
+
+.featured {
+  display: grid; grid-template-columns: 1.35fr 0.65fr;
+  border: 1px solid rgba(10,10,10,0.16);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  margin-bottom: 26px;
+  overflow: hidden;
+  transition: border-color 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.featured:hover { border-color: var(--burg); box-shadow: 0 20px 44px rgba(110,13,37,0.12); }
+.feat-body { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip {
+  font-size: 11px; padding: 3px 9px; border: 1px solid var(--line); background: #FAFAFA; color: #333;
+}
+.chip.burg { border-color: rgba(110,13,37,0.38); background: var(--burg-08); color: var(--burg); font-weight: 600; }
+.feat-body h2 { font: 500 clamp(24px, 2.8vw, 36px)/1.12 var(--serif); margin: 0; }
+.feat-body p { margin: 0; color: #3A3A3A; font-size: 14px; }
+.feat-metrics {
+  background: #0A0A0A; color: #FFFFFF;
+  background-image: radial-gradient(circle at 80% 20%, rgba(110,13,37,0.48), transparent 62%);
+  padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-content: center;
+}
+.fm { padding: 12px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); }
+.fm b { display: block; font: 400 26px/1.05 var(--serif); color: #FFFFFF; }
+.fm span { display: block; font-size: 10.5px; color: rgba(255,255,255,0.62); margin-top: 4px; }
+.btn-open {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  padding: 11px 22px; background: var(--burg); color: #FFFFFF;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: background 0.18s;
+}
+.btn-open:hover { background: var(--burg-bright); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card {
+  border: 1px solid var(--line); background: rgba(255,255,255,0.88); backdrop-filter: blur(8px);
+  padding: 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card.queued { opacity: 0.82; border-style: dashed; }
+.card h3 { font: 500 21px/1.18 var(--serif); margin: 0; }
+.card p { margin: 0; font-size: 13px; color: var(--mute); }
+.card-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--mute); display: flex; justify-content: space-between; }
+
+footer {
+  background: #0A0A0A; color: rgba(255,255,255,0.55);
+  border-top: 1px solid rgba(110,13,37,0.45);
+  padding: 22px 0; font-size: 12px;
+}
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+@media (max-width: 900px) { .featured { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html">
+      <svg width="34" height="34" viewBox="0 0 80 80" aria-hidden="true">
+        <rect x="0.75" y="0.75" width="78.5" height="78.5" fill="#FFFFFF" stroke="#181818" stroke-width="1.5"/>
+        <rect x="0" y="74" width="80" height="6" fill="#6E0D25"/>
+        <text x="41.2" y="46.5" text-anchor="middle" fill="#0A0A0A" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="600" letter-spacing="3">IGS</text>
+        <line x1="26" y1="56.5" x2="54" y2="56.5" stroke="#6E0D25" stroke-width="1.4"/>
+      </svg>
+      <div class="brand-txt"><strong>IGS PARTNERS</strong><span data-i18n="top.sub">RESEARCH LIBRARY</span></div>
+    </a>
+    <div class="top-right">
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="btn-top" href="../index.html" data-i18n="top.back">← Dashboard</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker" data-i18n="hero.kicker">IGS PARTNERS · INDUSTRY &amp; DD RESEARCH</div>
+    <h1 data-i18n="hero.title">Investment Research &amp; Sector Briefs</h1>
+    <p data-i18n="hero.sub">IGS Partners 리서치·실사팀이 1차 공공통계(국세청·행정안전부·KOSIS·DART) 기반으로 작성하는 섹터 오버뷰 및 투자 테마 아카이브입니다.</p>
+  </div>
+</section>
+
+<main class="main">
+  <div class="wrap">
+    <div class="filters" id="filters"></div>
+    <div id="featuredWrap"></div>
+    <div class="grid" id="gridWrap"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>IGS PARTNERS · SEOUL · SINGAPORE</span>
+    <span data-i18n="foot.note">Internal Research Archive · Practice Model PE Platform</span>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  ko: {
+    'top.sub': '리서치 아카이브',
+    'top.back': '← 대시보드',
+    'hero.kicker': 'IGS PARTNERS · 산업 및 실사 리서치',
+    'hero.title': '리서치 & 섹터 리포트',
+    'hero.sub': 'IGS Partners 리서치·실사팀이 1차 공공통계(국세청·행정안전부·KOSIS·DART) 기반으로 작성한 섹터 오버뷰 및 투자 테마 리포트를 모아두는 공간입니다.',
+    'foot.note': 'IGS Partners 리서치 아카이브 · 투자 권유가 아닙니다',
+    'all': '전체',
+    'read': '전체 리포트 읽기 →',
+    'published': '발간 완료',
+    'queued': '작성 예정 (DD 대기)'
+  },
+  en: {
+    'top.sub': 'RESEARCH LIBRARY',
+    'top.back': '← Dashboard',
+    'hero.kicker': 'IGS PARTNERS · INDUSTRY & DD RESEARCH',
+    'hero.title': 'Investment Research & Sector Briefs',
+    'hero.sub': 'Primary-source sector overviews and investment playbooks authored by the IGS Partners Research & DD team (NTS, MOIS, KOSIS, DART).',
+    'foot.note': 'IGS Partners Research Archive · Not investment advice',
+    'all': 'All',
+    'read': 'Read Full Report →',
+    'published': 'Published',
+    'queued': 'In Pipeline'
+  },
+  zh: {
+    'top.sub': '研究报告库',
+    'top.back': '← 返回主页',
+    'hero.kicker': 'IGS PARTNERS · 行业与尽调研究',
+    'hero.title': '行业研究与赛道报告',
+    'hero.sub': '由 IGS Partners 行研与尽调团队基于一手官方统计数据（国税厅、行政安全部、KOSIS、DART）撰写的赛道深度报告归档。',
+    'foot.note': 'IGS Partners 内部研究档案 · 不构成投资建议',
+    'all': '全部',
+    'read': '阅读完整报告 →',
+    'published': '已发布',
+    'queued': '撰写排期中'
+  }
+};
+
+const REPORTS = [
+  {
+    id: 'korea-sauna-2026',
+    featured: true,
+    status: 'published',
+    sector: 'Spa & Wellness',
+    sectorL: { ko: '스파 · 웰니스', en: 'Spa & Wellness', zh: '温泉与康养' },
+    date: '2026-12-06',
+    href: 'korea-sauna-industry-overview.html',
+    author: { ko: '루이스 리트 (Sr. Research) · 리뷰: 하비 스펙터 Co-MP, 웬디 로즈 VP Ops', en: 'Louis Litt (Sr. Research) · Review: Harvey Specter, Wendy Rhoades', zh: '路易斯·利特 (高级行研) · 审阅：哈维·斯佩克特、温迪·罗兹' },
+    title: {
+      ko: '한국 사우나·찜질방·웰니스 스파 산업 오버뷰 (2021–2026)',
+      en: 'Korea Sauna, Jjimjilbang & Wellness Spa Industry Overview (2021–2026)',
+      zh: '韩国桑拿、汗蒸房与康养水疗行业深度概览 (2021–2026)'
+    },
+    summary: {
+      ko: '전국 목욕장업의 구조적 공급 축소(2000년 8,904곳 → 2025년 ~5,600곳, 국세청 가동사업자 4,508곳)와 프리미엄 복합 스파(아쿠아필드·씨메르·스파랜드)의 양극화를 분석하고, IGS Partners 200억 스파 슬리브의 바이아웃 롤업 전략과 레드플래그를 정리했습니다.',
+      en: 'Analyzes Korea’s structural bathhouse supply washout (8,904 in 2000 to ~5,600 licensed / 4,508 active tax filers in 2025) versus surging premium destination spas (Aquafield, Cimer, Spa Land), framing IGS Partners’ ₩20B Spa & Wellness buyout roll-up playbook.',
+      zh: '拆解韩国传统浴场供给收缩（2000年8,904家降至2025年约5,600家，国税厅在营4,508家）与高端复合水疗爆发的杠铃分化，提出 IGS Partners 200亿韩元康养赛道的并购整合打法与红队风控清单。'
+    },
+    metrics: [
+      { v: '4,508', l: { ko: '국세청 가동 목욕탕 (2025)', en: 'Active Tax Operators (2025)', zh: '国税厅在营浴场 (2025)' } },
+      { v: '-349',  l: { ko: '2023–25 순폐업 수 (행안부)', en: 'Net Closures 2023–25 (MOIS)', zh: '2023–25 净关闭数' } },
+      { v: '₩100–200k', l: { ko: '프리미엄 스파 인당 총지출', en: 'Premium Total Spend / Guest', zh: '高端水疗人均综合消费' } },
+      { v: '20–50%', l: { ko: '플래그십 스파 외국인 비중', en: 'Inbound Tourist Mix (2025–26)', zh: '旗舰水疗外国客群占比' } }
+    ]
+  },
+  {
+    id: 'korea-hotel-split',
+    featured: false,
+    status: 'queued',
+    sector: 'Hotels & Villas',
+    sectorL: { ko: '호텔 · 프라이빗 빌라', en: 'Hotels & Villas', zh: '酒店与私密别墅' },
+    date: '2026-12 (Next)',
+    author: { ko: '바비 액셀로드 (Principal) · 테일러 메이슨 (Associate)', en: 'Bobby Axelrod (Principal) · Taylor Mason (Assoc.)', zh: '鲍比·阿克塞尔罗德 · 泰勒·梅森' },
+    title: {
+      ko: '한국 지방 랜드마크 호텔 분리매각 & 리브랜딩 케이스 (라한호텔 포항 중심)',
+      en: 'Korea Regional Hotel Split-Sale & Rebranding Playbook (Lahan Pohang Focus)',
+      zh: '韩国区域地标酒店分拆并购与翻新策略（拉汉浦项专题）'
+    },
+    summary: {
+      ko: '대형 PE 펀드 만기 도래에 따른 호텔 포트폴리오 분리매각 구조, 비수기 단계적 CAPEX 집행 및 ADR 상승 민감도 분석.',
+      en: 'Exit dynamics of maturing Korea PE hotel portfolios, off-season phased CAPEX execution, and ADR uplift sensitivity.',
+      zh: '复盘韩国大型 PE 到期酒店分拆退出逻辑、淡季分期改造 CAPEX 与 ADR 提升敏感性。'
+    }
+  },
+  {
+    id: 'korea-golf-tax',
+    featured: false,
+    status: 'queued',
+    sector: 'Golf & Membership',
+    sectorL: { ko: '골프 · 회원권', en: 'Golf & Membership', zh: '高尔夫与会籍' },
+    date: '2026-12 (Next)',
+    author: { ko: '루이스 리트 (Sr. Research) · 하비 스펙터 (Co-MP)', en: 'Louis Litt (Sr. Research) · Harvey Specter (Co-MP)', zh: '路易斯·利特 · 哈维·斯佩克特' },
+    title: {
+      ko: '한국 골프장 체육시설법 세제 개편(비회원제·대중형)과 2026년 PE 엑시트 멀티플',
+      en: 'Korea Golf Course Tax Regime (Membership vs Public) & 2026 PE Exit Multiples',
+      zh: '韩国高尔夫球场税制改革与 2026 年 PE 退出估值倍数'
+    },
+    summary: {
+      ko: '2018–21년 인수 골프장의 2026년 엑시트 물량(골프존카운티·더플레이어스CC 등)과 그린피 정상화·홀당 밸류에이션 점검.',
+      en: '2026 PE exit supply from 2018–21 vintages (Golfzon County, The Players CC), green-fee normalization, and EV/hole benchmarks.',
+      zh: '梳理 2018–21 年期基金 2026 年球场退出供给、果岭费常态化与单洞估值对标。'
+    }
+  },
+  {
+    id: 'sg-boutique-hotels',
+    featured: false,
+    status: 'queued',
+    sector: 'Hotels & Villas',
+    sectorL: { ko: '호텔 · 프라이빗 빌라', en: 'Hotels & Villas', zh: '酒店与私密别墅' },
+    date: '2027-01 (Next)',
+    author: { ko: '와그스 (VP APAC) · 달러 빌 (Field DD)', en: 'Wags (VP APAC) · Dollar Bill (Field DD)', zh: '迈克·瓦格纳 (Wags) · 美元比尔' },
+    title: {
+      ko: '싱가포르 CBD·클라키 부티크 호텔(40~80키) 리스홀드 & RevPAR 분석',
+      en: 'Singapore CBD & Clarke Quay Boutique Hotels (40–80 Keys): Tenure & RevPAR Study',
+      zh: '新加坡 CBD 与克拉码头精品酒店产权年限及 RevPAR 研究'
+    },
+    summary: {
+      ko: 'LUMA41(41 Hongkong St) 및 Upper Serangoon 부지 등 싱가포르 중형 호텔 매물의 리스홀드 잔여기간·SORA 조달금리·RevPAR 구조 분석.',
+      en: 'Leasehold tenure, SORA onshore financing, and RevPAR economics across Singapore mid-sized boutique hotels including LUMA41.',
+      zh: '分析新加坡 LUMA41 等精品酒店的剩余地契、SORA 贷款成本与 RevPAR 回报模型。'
+    }
+  }
+];
+
+let LANG = 'ko';
+try { const saved = JSON.parse(localStorage.getItem('igs-lang') || '"ko"'); if (I18N[saved]) LANG = saved; } catch(e) {}
+let SEC = '';
+
+const t = k => (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
+
+function render() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+
+  const secs = ['', 'Spa & Wellness', 'Hotels & Villas', 'Golf & Membership'];
+  document.getElementById('filters').innerHTML = secs.map(s => {
+    const label = s ? (REPORTS.find(r => r.sector === s)?.sectorL[LANG] || s) : t('all');
+    return `<button type="button" class="f-btn" data-sec="${s}" aria-pressed="${SEC === s}">${label}</button>`;
+  }).join('');
+  document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => { SEC = b.dataset.sec; render(); }));
+
+  const list = REPORTS.filter(r => !SEC || r.sector === SEC);
+  const feat = list.find(r => r.featured);
+  const rest = list.filter(r => r !== feat);
+
+  document.getElementById('featuredWrap').innerHTML = feat ? `
+    <article class="featured">
+      <div class="feat-body">
+        <div class="meta-row">
+          <span class="chip burg">${feat.sectorL[LANG]}</span>
+          <span class="chip">${t(feat.status)}</span>
+          <span style="font-size:12px;color:#666">${feat.date}</span>
+        </div>
+        <h2><a href="${feat.href}">${feat.title[LANG]}</a></h2>
+        <p>${feat.summary[LANG]}</p>
+        <div style="font-size:12px;color:#666">${feat.author[LANG]}</div>
+        <a class="btn-open" href="${feat.href}">${t('read')}</a>
+      </div>
+      <div class="feat-metrics">
+        ${feat.metrics.map(m => `<div class="fm"><b>${m.v}</b><span>${m.l[LANG]}</span></div>`).join('')}
+      </div>
+    </article>` : '';
+
+  document.getElementById('gridWrap').innerHTML = rest.map(r => `
+    <article class="card ${r.status === 'queued' ? 'queued' : ''}">
+      <div class="meta-row">
+        <span class="chip burg">${r.sectorL[LANG]}</span>
+        <span class="chip">${t(r.status)}</span>
+      </div>
+      <h3>${r.title[LANG]}</h3>
+      <p>${r.summary[LANG]}</p>
+      <div class="card-foot"><span>${r.author[LANG]}</span><span>${r.date}</span></div>
+    </article>`).join('');
+}
+
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  LANG = b.dataset.lang;
+  try { localStorage.setItem('igs-lang', JSON.stringify(LANG)); } catch(e) {}
+  render();
+}));
+render();
+</script>
+</body>
+</html>
