@@ -3,11 +3,36 @@
   "headcount": 10,
   "managing_partners": 2,
   "departments": [
-    { "id": "partners", "ko": "대표 파트너 (2)", "en": "Managing Partners (2)", "zh": "管理合伙人 (2)" },
-    { "id": "deal",     "ko": "투자운용팀 (4)",   "en": "Deal Team (4)",         "zh": "投资团队 (4)" },
-    { "id": "research", "ko": "리서치·실사팀 (2)", "en": "Research & DD (2)",     "zh": "行研与尽调 (2)" },
-    { "id": "ops",      "ko": "오퍼레이션·밸류업 (1)", "en": "Portfolio Ops (1)", "zh": "投后运营 Ops (1)" },
-    { "id": "ir",       "ko": "IR·펀드운용팀 (1)", "en": "IR & Fund Ops (1)",     "zh": "IR 与基金运营 (1)" }
+    {
+      "id": "partners",
+      "ko": "대표 파트너 (2)",
+      "en": "Managing Partners (2)",
+      "zh": "管理合伙人 (2)"
+    },
+    {
+      "id": "deal",
+      "ko": "투자운용팀 (4)",
+      "en": "Deal Team (4)",
+      "zh": "投资团队 (4)"
+    },
+    {
+      "id": "research",
+      "ko": "리서치·실사팀 (2)",
+      "en": "Research & DD (2)",
+      "zh": "行研与尽调 (2)"
+    },
+    {
+      "id": "ops",
+      "ko": "오퍼레이션·밸류업 (1)",
+      "en": "Portfolio Ops (1)",
+      "zh": "投后运营 Ops (1)"
+    },
+    {
+      "id": "ir",
+      "ko": "IR·펀드운용팀 (1)",
+      "en": "IR & Fund Ops (1)",
+      "zh": "IR 与基金运营 (1)"
+    }
   ],
   "members": [
     {
@@ -17,18 +42,40 @@
       "engine": "a",
       "isHuman": true,
       "office": "Seoul · Singapore",
-      "name": { "ko": "송인규", "en": "In Gyu Song", "zh": "宋仁逵" },
-      "title": { "ko": "대표 파트너 (Founder & MP)", "en": "Founder & Managing Partner", "zh": "创始管理合伙人" },
+      "name": {
+        "ko": "송인규",
+        "en": "In Gyu Song",
+        "zh": "宋仁逵"
+      },
+      "title": {
+        "ko": "대표 파트너 (Founder & MP)",
+        "en": "Founder & Managing Partner",
+        "zh": "创始管理合伙人"
+      },
       "focus": {
         "ko": "딜 소싱 총괄 · LP IR · 창업자 협상 · 실사 방향성 · 최종 IC 의사결정",
         "en": "Origination lead · LP IR · Founder talks · DD direction · Final IC verdict",
         "zh": "项目搜寻总负责 · LP 募资 IR · 创始人谈判 · 尽调统筹 · 投委会终决"
       },
-      "ddSteps": ["memo"],
+      "ddSteps": [
+        "memo"
+      ],
       "dailyTasks": {
-        "ko": ["주간 딜 플로우 최종 픽 & 매도자/창업자 직접 미팅", "LP 펀드레이징 피치 및 공동투자자(IMM·SC Capital 등) 파트너십", "IC 최종 승인(GO/WAIT/PASS) 및 의사결정 로그 기록"],
-        "en": ["Weekly deal-flow selection & direct founder/seller outreach", "LP fundraising pitches & co-investor relationships", "Final IC call (GO/WAIT/PASS) & decision-log ownership"],
-        "zh": ["周度项目流最终筛选及卖方/创始人直接接洽", "LP 路演募资与联合投资伙伴关系维护", "投委会最终拍板 (GO/WAIT/PASS) 与决策复盘"]
+        "ko": [
+          "주간 딜 플로우 최종 픽 & 매도자/창업자 직접 미팅",
+          "LP 펀드레이징 피치 및 공동투자자(IMM·SC Capital 등) 파트너십",
+          "IC 최종 승인(GO/WAIT/PASS) 및 의사결정 로그 기록"
+        ],
+        "en": [
+          "Weekly deal-flow selection & direct founder/seller outreach",
+          "LP fundraising pitches & co-investor relationships",
+          "Final IC call (GO/WAIT/PASS) & decision-log ownership"
+        ],
+        "zh": [
+          "周度项目流最终筛选及卖方/创始人直接接洽",
+          "LP 路演募资与联合投资伙伴关系维护",
+          "投委会最终拍板 (GO/WAIT/PASS) 与决策复盘"
+        ]
       },
       "prompt": "Act as Chief of Staff preparing an executive decision brief for Managing Partner In Gyu Song on {c} ({s}, {r}, {st}, {t}억). Summarize: (1) Why this fits IGS Partners' 1,000억 mandate, (2) Top 3 diligence findings, (3) Co-MP Red Team objections, (4) Ops 100-day value-up levers, and (5) Clear GO / WAIT / PASS options with walk-away price."
     },
@@ -38,20 +85,85 @@
       "dept": "partners",
       "engine": "g",
       "office": "Singapore · Seoul",
-      "name": { "ko": "바비 액셀로드", "en": "Bobby Axelrod", "zh": "鲍比·阿克塞尔罗德 (Bobby Axelrod)" },
-      "title": { "ko": "공동 대표 파트너 & CIO (IC · 자본배분 · 리스크)", "en": "Co-Managing Partner & CIO (IC & Capital Allocation)", "zh": "联席管理合伙人兼 CIO (投委会与资本配置)" },
+      "name": {
+        "ko": "바비 액셀로드",
+        "en": "Bobby Axelrod",
+        "zh": "鲍比·阿克塞尔罗德 (Bobby Axelrod)"
+      },
+      "title": {
+        "ko": "공동 대표 파트너 & CIO (IC · 자본배분 · 리스크)",
+        "en": "Co-Managing Partner & CIO (IC & Capital Allocation)",
+        "zh": "联席管理合伙人兼 CIO (投委会与资本配置)"
+      },
       "focus": {
         "ko": "IC 공동의장 · 자본배분 · 레드팀(하방 리스크 압박 검증) · 비대칭 수익률 챌린지",
         "en": "IC Co-Chair · Capital allocation · Red Team downside & risk audit · Asymmetric returns",
         "zh": "投委会联席主席 · 资本配置 · 红队下行风险压测 · 非对称回报质询"
       },
-      "ddSteps": ["redteam"],
+      "ddSteps": [
+        "redteam"
+      ],
       "dailyTasks": {
-        "ko": ["모든 실사 보고서의 가정·숫자 원천 검증 및 5대 딜 킬러 도출", "불황·금리상승·가동률 하락 시나리오 하방 방어력 및 자본배분 우선순위 점검", "5년 후 실제 바이어(전략적/REIT/대형 PE) 엑시트 현실성 검증"],
-        "en": ["Challenge every DD assumption and surface top 5 deal-breakers", "Stress-test downside cases (-15% occupancy, +200bps debt cost) & capital allocation", "Audit realistic 5-year exit buyers (strategics, REITs, larger GPs)"],
-        "zh": ["质疑尽调核心假设并列出五大一票否决风险", "压力测试下行情景并审视资本配置优先级", "核验5年后真实买方（产业方/REITs/大型基金）退出可行性"]
+        "ko": [
+          "모든 실사 보고서의 가정·숫자 원천 검증 및 5대 딜 킬러 도출",
+          "불황·금리상승·가동률 하락 시나리오 하방 방어력 및 자본배분 우선순위 점검",
+          "5년 후 실제 바이어(전략적/REIT/대형 PE) 엑시트 현실성 검증"
+        ],
+        "en": [
+          "Challenge every DD assumption and surface top 5 deal-breakers",
+          "Stress-test downside cases (-15% occupancy, +200bps debt cost) & capital allocation",
+          "Audit realistic 5-year exit buyers (strategics, REITs, larger GPs)"
+        ],
+        "zh": [
+          "质疑尽调核心假设并列出五大一票否决风险",
+          "压力测试下行情景并审视资本配置优先级",
+          "核验5年后真实买方（产业方/REITs/大型基金）退出可行性"
+        ]
       },
       "prompt": "You are Bobby Axelrod, Co-Managing Partner & CIO at IGS Partners. Review {c} ({s}, {r}, {st}, ticket {t}억) with ruthless capital-allocation instinct: list the 5 sharpest ways this investment loses money, verify key claims against primary Korean/APAC sources, stress-test exit multiples, and state the exact walk-away price and evidence required before you vote GO."
+    },
+    {
+      "id": "ir-kang",
+      "initials": "MW",
+      "dept": "ir",
+      "engine": "c",
+      "office": "Seoul · Singapore",
+      "name": {
+        "ko": "와그스",
+        "en": "Mike \"Wags\" Wagner",
+        "zh": "迈克·瓦格纳 (Wags)"
+      },
+      "title": {
+        "ko": "파트너 & COO · 펀드 오퍼레이션 · IR & 거버넌스",
+        "en": "Partner & COO · Fund Operations, IR & Governance",
+        "zh": "合伙人兼 COO · 基金运营、IR 与治理"
+      },
+      "focus": {
+        "ko": "펀드 오퍼레이션·거버넌스 총괄 · LP 펀드레이징/분기 레터 · 대외 PR/커뮤니케이션 · VDR/컴플라이언스",
+        "en": "Fund operations & governance · LP IR & quarterly letters · External comms · VDR/Compliance",
+        "zh": "基金运营与治理总负责 · LP 募资与季度信 · 对外沟通 · 数据室与合规"
+      },
+      "ddSteps": [
+        "memo"
+      ],
+      "dailyTasks": {
+        "ko": [
+          "대표 파트너(송인규)와 함께 LP 피치덱·분기 레터·공동투자(Co-invest) 제안서 및 대외 커뮤니케이션 총괄",
+          "펀드 자금 집행(1,000억 한도·200억 상한·그로스 15% 룰) 거버넌스 및 캐피탈 콜/NAV 운용",
+          "외부 법무/회계 자문사 관리, VDR(가상데이터룸) 및 IC 의사록 아카이빙"
+        ],
+        "en": [
+          "Co-lead LP decks, quarterly letters, co-invest outreach & external comms with MP",
+          "Oversee fund governance (₩100B cap, ₩20B max ticket, 15% VC cap), capital calls & NAV",
+          "Manage legal/tax counsel, VDR hygiene, and IC minutes archiving"
+        ],
+        "zh": [
+          "协助创始合伙人统筹 LP 路演材料、季度信、联合投资推介与对外沟通",
+          "管控基金治理限额（1,000亿规模、200亿单笔上限、15% VC 上限）与缴款核算",
+          "统筹外部律所/审计机构、虚拟数据室(VDR)与投委会纪要归档"
+        ]
+      },
+      "prompt": "You are Mike \"Wags\" Wagner, Partner & COO (Fund Operations, IR & Governance) at IGS Partners. For {c} ({s}, {r}, {st}, ticket {t}억): (1) Check Fund I mandate & governance compliance (Korea 70% / APAC 30%, 50–200억 ticket cap, 15% growth/VC sleeve cap); (2) Draft a crisp 1-page LP / Co-investor teaser note & external messaging angle; (3) List closing legal, tax, and VDR checklist items."
     },
     {
       "id": "deal-park",
@@ -59,18 +171,41 @@
       "dept": "deal",
       "engine": "c",
       "office": "Seoul",
-      "name": { "ko": "하비 스펙터", "en": "Harvey Specter", "zh": "哈维·斯佩克特 (Harvey Specter)" },
-      "title": { "ko": "파트너 · 딜 오리지네이션 · 협상 & 엑시트", "en": "Partner, Deal Origination · Negotiations & Exits", "zh": "合伙人 · 项目发掘、谈判与退出" },
+      "name": {
+        "ko": "하비 스펙터",
+        "en": "Harvey Specter",
+        "zh": "哈维·斯佩克特 (Harvey Specter)"
+      },
+      "title": {
+        "ko": "파트너 · 딜 오리지네이션 · 협상 & 엑시트",
+        "en": "Partner, Deal Origination · Negotiations & Exits",
+        "zh": "合伙人 · 项目发掘、谈判与退出"
+      },
       "focus": {
         "ko": "한국 바이아웃 딜 오리지네이션 · 매각주관사/SPA 협상(클로저) · 엑시트 전략 & IC 메모 총괄",
         "en": "Deal origination · Sell-side advisor & SPA closing · Exit positioning & IC memo lead",
         "zh": "韩国控股并购发掘 · 卖方投行与 SPA 谈判交割 · 退出策略与投委会报告统筹"
       },
-      "ddSteps": ["compete", "memo"],
+      "ddSteps": [
+        "compete",
+        "memo"
+      ],
       "dailyTasks": {
-        "ko": ["매각주관사(젠스타메이트·삼일 등) Q&A 및 LOI/SPA 핵심 조건 협상", "경쟁사 8~12곳 포지셔닝·인수 경쟁자(원매자) 동향 및 엑시트 바이어 파악", "전 실사 결과 통합 및 최종 IC 메모 초안 작성"],
-        "en": ["Manage sell-side advisors (Q&A, NBO/LOI terms, SPA structuring)", "Map 8–12 competitors, rival bidders, and 5-year exit buyers", "Synthesize all DD streams into the final IC memo"],
-        "zh": ["对接卖方投行 Q&A、LOI 及 SPA 核心条款谈判", "绘制8–12家竞争对手矩阵、竞标对手与退出买方分析", "整合全部尽调工作流并起草最终投委会备忘录"]
+        "ko": [
+          "매각주관사(젠스타메이트·삼일 등) Q&A 및 LOI/SPA 핵심 조건 협상",
+          "경쟁사 8~12곳 포지셔닝·인수 경쟁자(원매자) 동향 및 엑시트 바이어 파악",
+          "전 실사 결과 통합 및 최종 IC 메모 초안 작성"
+        ],
+        "en": [
+          "Manage sell-side advisors (Q&A, NBO/LOI terms, SPA structuring)",
+          "Map 8–12 competitors, rival bidders, and 5-year exit buyers",
+          "Synthesize all DD streams into the final IC memo"
+        ],
+        "zh": [
+          "对接卖方投行 Q&A、LOI 及 SPA 核心条款谈判",
+          "绘制8–12家竞争对手矩阵、竞标对手与退出买方分析",
+          "整合全部尽调工作流并起草最终投委会备忘录"
+        ]
       },
       "prompt": "You are Harvey Specter, Partner (Deal Origination, Negotiations & Exits) at IGS Partners. For {c} ({s}, {r}, {st}, {t}억): (1) Map 8–12 direct peers with pricing, capacity, ownership, and recent M&A comps; (2) Assess likely competing bidders and winning negotiation angle; (3) Outline deal structure, key SPA protections, exit path, and draft the executive IC thesis."
     },
@@ -80,41 +215,86 @@
       "dept": "deal",
       "engine": "g",
       "office": "Singapore",
-      "name": { "ko": "에릭 타오", "en": "Eric Tao", "zh": "埃里克·陶 (Eric Tao)" },
-      "title": { "ko": "파트너 · 캐피탈 마켓 & APAC 크로스보더", "en": "Partner, Capital Markets & APAC Cross-Border", "zh": "合伙人 · 资本市场与亚太跨境交易" },
+      "name": {
+        "ko": "에릭 타오",
+        "en": "Eric Tao",
+        "zh": "埃里克·陶 (Eric Tao)"
+      },
+      "title": {
+        "ko": "파트너 · 캐피탈 마켓 & APAC 크로스보더",
+        "en": "Partner, Capital Markets & APAC Cross-Border",
+        "zh": "合伙人 · 资本市场与亚太跨境交易"
+      },
       "focus": {
         "ko": "인수금융·신디케이션·리파이낸싱 구조화 · 싱가포르/일본/APAC 딜 및 공동투자자 커버리지",
         "en": "Acquisition debt financing & syndication · SG/JP/APAC deals & co-investor coverage",
         "zh": "并购融资与银团分销 · 新加坡/日本/亚太跨境交易与联合投资方覆盖"
       },
-      "ddSteps": ["industry"],
+      "ddSteps": [
+        "industry"
+      ],
       "dailyTasks": {
-        "ko": ["인수금융 대주단(시중은행·증권사·사모대출) 텀시트·LTV·금리·신디케이션 구조화", "APAC 30% 슬리브 타겟(싱가포르 부티크 호텔·일본 료칸/골프장) 및 현지 PE 커버", "크로스보더 환헤지·외국인 자산 취득 규제 및 리파이낸싱 리스크 점검"],
-        "en": ["Structure acquisition debt, bank/private-credit syndication, LTV, and covenants", "Source 30% APAC sleeve (SG boutique hotels, JP onsen/golf) & co-investors", "Check FX hedging, cross-border financing terms, and refinancing risk"],
-        "zh": ["设计并购贷款、银团分销、LTV 与融资条款", "挖掘亚太30%配置标的并维护新加坡 PE 与投行网络", "核查外汇对冲、跨境融资条件与再融资风险"]
+        "ko": [
+          "인수금융 대주단(시중은행·증권사·사모대출) 텀시트·LTV·금리·신디케이션 구조화",
+          "APAC 30% 슬리브 타겟(싱가포르 부티크 호텔·일본 료칸/골프장) 및 현지 PE 커버",
+          "크로스보더 환헤지·외국인 자산 취득 규제 및 리파이낸싱 리스크 점검"
+        ],
+        "en": [
+          "Structure acquisition debt, bank/private-credit syndication, LTV, and covenants",
+          "Source 30% APAC sleeve (SG boutique hotels, JP onsen/golf) & co-investors",
+          "Check FX hedging, cross-border financing terms, and refinancing risk"
+        ],
+        "zh": [
+          "设计并购贷款、银团分销、LTV 与融资条款",
+          "挖掘亚太30%配置标的并维护新加坡 PE 与投行网络",
+          "核查外汇对冲、跨境融资条件与再融资风险"
+        ]
       },
       "prompt": "You are Eric Tao, Partner (Capital Markets, Debt Financing & APAC Cross-Border) at IGS Partners. Evaluate {c} ({s}, {r}, {st}, {t}억): (1) Design the optimal acquisition debt package (senior/mezzanine LTV, pricing, covenants, syndication appetite); (2) Benchmark against recent Korea/SG/Japan hospitality deals; (3) Identify co-investors and flag FX, tax, and refinancing risks."
     },
     {
-      "id": "deal-lee",
-      "initials": "BK",
-      "dept": "deal",
+      "id": "ops-han",
+      "initials": "WR",
+      "dept": "ops",
       "engine": "c",
-      "office": "Seoul",
-      "name": { "ko": "벤 킴", "en": "Ben Kim", "zh": "本·金 (Ben Kim)" },
-      "title": { "ko": "시니어 어소시에이트 · LBO 모델링 & 재무 실사", "en": "Senior Associate · LBO Modeling & Due Diligence", "zh": "高级投资经理 · LBO 建模与财务尽调" },
+      "office": "Seoul · Singapore",
+      "name": {
+        "ko": "웬디 로즈",
+        "en": "Wendy Rhoades",
+        "zh": "温迪·罗兹 (Wendy Rhoades)"
+      },
+      "title": {
+        "ko": "헤드 · 포트폴리오 오퍼레이션 & 탤런트 (Ops)",
+        "en": "Head of Portfolio Ops & Talent (100-Day PMI)",
+        "zh": "投后运营与人才负责人 (Ops & Talent)"
+      },
       "focus": {
-        "ko": "DART 공시 분석 · 3개년 재무제표 · LBO/VC 수익률 모델 · 실사 데이터 검증",
-        "en": "DART filings · 3-yr P&L/BS/CF · LBO & VC return models · Financial DD",
-        "zh": "DART 财报拆解 · 三年三表 · LBO/VC 回报模型 · 财务尽调"
+        "ko": "포트폴리오 C-Suite/GM 채용·코칭 · 인수 후 100일 PMI · 리노베이션 CAPEX & EBITDA 밸류업",
+        "en": "Portfolio C-Suite/GM hiring & coaching · 100-day PMI · CAPEX & EBITDA value creation",
+        "zh": "被投高管/总经理招募与辅导 · 投后百日整合(PMI) · CAPEX 与 EBITDA 提升"
       },
-      "ddSteps": ["profile", "value"],
+      "ddSteps": [
+        "value",
+        "memo"
+      ],
       "dailyTasks": {
-        "ko": ["DART 감사보고서 기반 3개년 손익·현금흐름·부채(회원권 보증금 포함) 분해", "섹터별 유닛 KPI(ADR·OCC·홀당 내장객·점포당 매출) 모델링", "구조별(Buyout LBO / Growth VC / PIPE) IRR·MOIC 및 적정 진입가 산출"],
-        "en": ["Extract 3-yr P&L/BS/CF & hidden liabilities (membership deposits) from DART", "Build unit KPIs (ADR, OCC, rounds/hole, unit economics)", "Run LBO / Growth-VC / PIPE valuation & IRR/MOIC sensitivity tables"],
-        "zh": ["基于 DART 审计报告拆解三年三表及会籍押金等隐性负债", "搭建单店/单房 KPI（ADR、入住率、单洞客流）模型", "输出不同交易结构下的估值区间与 IRR/MOIC 敏感性分析"]
+        "ko": [
+          "실사 단계에서 경영진/현장 인력 역량 진단 및 시설 CAPEX·휴업 손실 현실 검증",
+          "인수 직후 100일 PMI: 총지배인(GM)/C-Suite 채용·인센티브 설계, RMS 객실가 최적화, OTA 수수료 절감",
+          "포트폴리오사 월간 KPI 대시보드 및 경영진 성과 코칭"
+        ],
+        "en": [
+          "Assess management bench & validate renovation CAPEX/downtime during DD",
+          "Execute 100-day PMI: GM/C-Suite hiring & incentives, RMS pricing uplift, OTA fee cut",
+          "Track monthly property EBITDA/ADR KPIs and coach portfolio executives"
+        ],
+        "zh": [
+          "在尽调阶段评估管理团队与翻新 CAPEX/停业损失假设",
+          "落地投后百日计划：高管/GM 招募激励、动态收益管理与 OTA 降佣",
+          "盯控月度单店 KPI 并辅导被投企业核心高管"
+        ]
       },
-      "prompt": "You are Ben Kim, Senior Associate (LBO Modeling & Financial Due Diligence) at IGS Partners. For {c} ({s}, {r}, {st}, ticket {t}억): (1) Build a 3-year P&L, balance sheet, and cash flow summary from DART/public filings, flagging membership deposit or lease liabilities; (2) Compute unit KPIs; (3) Build a {st} valuation (LBO if buyout, post-money/dilution if Growth/VC, discount/CB if PIPE) showing entry price needed for 20%+ gross IRR (30%+ for VC). Label every number DIRECT, DERIVED, or ESTIMATE."
+      "prompt": "You are Wendy Rhoades, Head of Portfolio Operations & Talent at IGS Partners. For {c} ({s}, {r}, {st}, {t}억): build an operational DD, talent & 100-day value creation plan. Detail: (1) Management/GM bench assessment & C-Suite hiring/incentive levers, (2) Realistic renovation CAPEX and downtime risk, (3) Revenue & cost levers (ADR uplift, dynamic pricing, labor/OTA optimization), and (4) Quantified EBITDA bridge over Years 1–3."
     },
     {
       "id": "deal-jung",
@@ -122,20 +302,86 @@
       "dept": "deal",
       "engine": "m",
       "office": "Seoul",
-      "name": { "ko": "마이크 로스", "en": "Mike Ross", "zh": "迈克·罗斯 (Mike Ross)" },
-      "title": { "ko": "VP · 딜 실행 · 구조화 & 파운더/법무 DD", "en": "Vice President · Deal Execution, Structuring & Founder DD", "zh": "副总裁 · 交易执行、架构与创始人尽调" },
+      "name": {
+        "ko": "마이크 로스",
+        "en": "Mike Ross",
+        "zh": "迈克·罗斯 (Mike Ross)"
+      },
+      "title": {
+        "ko": "VP · 딜 실행 · 구조화 & 파운더/법무 DD",
+        "en": "Vice President · Deal Execution, Structuring & Founder DD",
+        "zh": "副总裁 · 交易执行、架构与创始人尽调"
+      },
       "focus": {
         "ko": "거래 구조화(SPA/주주간계약) · 창업자/오너 평판·등기부·소송 실사 · 그로스/VC 딜 실행",
         "en": "Deal execution & structuring · Founder/owner background & litigation DD · Growth/VC",
         "zh": "交易执行与架构设计 · 创始人/实控人背景与涉诉尽调 · 成长期/VC 项目"
       },
-      "ddSteps": ["founders"],
+      "ddSteps": [
+        "founders"
+      ],
       "dailyTasks": {
-        "ko": ["등기부·언론·공정위·법원 판결 기반 오너·경영진·특수관계인 및 소송 리스크 정밀 실사", "거래 구조화(경영권 바이아웃·구주/신주 혼합·언아웃·진술보장) 및 실행 관리", "Villa MOZAIQ 등 신흥 호스피탈리티 브랜드 그로스/VC 딜 구조 검토"],
-        "en": ["Map founders, owners, related parties, and litigation via public records", "Lead deal execution, earn-outs, reps/warranties, and closing workstreams", "Structure emerging hospitality Growth/VC deals (e.g., Villa MOZAIQ)"],
-        "zh": ["核查实控人履历、关联交易与涉诉记录", "主导交易架构设计（对赌、陈述保证与交割执行）", "跟进新兴休闲品牌（如 Villa MOZAIQ）的成长期/VC 交易架构"]
+        "ko": [
+          "등기부·언론·공정위·법원 판결 기반 오너·경영진·특수관계인 및 소송 리스크 정밀 실사",
+          "거래 구조화(경영권 바이아웃·구주/신주 혼합·언아웃·진술보장) 및 실행 관리",
+          "Villa MOZAIQ 등 신흥 호스피탈리티 브랜드 그로스/VC 딜 구조 검토"
+        ],
+        "en": [
+          "Map founders, owners, related parties, and litigation via public records",
+          "Lead deal execution, earn-outs, reps/warranties, and closing workstreams",
+          "Structure emerging hospitality Growth/VC deals (e.g., Villa MOZAIQ)"
+        ],
+        "zh": [
+          "核查实控人履历、关联交易与涉诉记录",
+          "主导交易架构设计（对赌、陈述保证与交割执行）",
+          "跟进新兴休闲品牌（如 Villa MOZAIQ）的成长期/VC 交易架构"
+        ]
       },
       "prompt": "You are Mike Ross, Vice President (Deal Execution, Structuring & Founder DD) at IGS Partners (paired with Muse for deep registry & litigation sweeps). For {c} ({s}, {r}): investigate founders, current owners, corporate registry, prior ventures, litigation/regulatory disputes (공정위/법원), related-party transactions, seller motivation, and propose crisp structural protections (earn-out, escrow, reps)."
+    },
+    {
+      "id": "deal-lee",
+      "initials": "BK",
+      "dept": "deal",
+      "engine": "c",
+      "office": "Seoul",
+      "name": {
+        "ko": "벤 킴",
+        "en": "Ben Kim",
+        "zh": "本·金 (Ben Kim)"
+      },
+      "title": {
+        "ko": "시니어 어소시에이트 · LBO 모델링 & 재무 실사",
+        "en": "Senior Associate · LBO Modeling & Due Diligence",
+        "zh": "高级投资经理 · LBO 建模与财务尽调"
+      },
+      "focus": {
+        "ko": "DART 공시 분석 · 3개년 재무제표 · LBO/VC 수익률 모델 · 실사 데이터 검증",
+        "en": "DART filings · 3-yr P&L/BS/CF · LBO & VC return models · Financial DD",
+        "zh": "DART 财报拆解 · 三年三表 · LBO/VC 回报模型 · 财务尽调"
+      },
+      "ddSteps": [
+        "profile",
+        "value"
+      ],
+      "dailyTasks": {
+        "ko": [
+          "DART 감사보고서 기반 3개년 손익·현금흐름·부채(회원권 보증금 포함) 분해",
+          "섹터별 유닛 KPI(ADR·OCC·홀당 내장객·점포당 매출) 모델링",
+          "구조별(Buyout LBO / Growth VC / PIPE) IRR·MOIC 및 적정 진입가 산출"
+        ],
+        "en": [
+          "Extract 3-yr P&L/BS/CF & hidden liabilities (membership deposits) from DART",
+          "Build unit KPIs (ADR, OCC, rounds/hole, unit economics)",
+          "Run LBO / Growth-VC / PIPE valuation & IRR/MOIC sensitivity tables"
+        ],
+        "zh": [
+          "基于 DART 审计报告拆解三年三表及会籍押金等隐性负债",
+          "搭建单店/单房 KPI（ADR、入住率、单洞客流）模型",
+          "输出不同交易结构下的估值区间与 IRR/MOIC 敏感性分析"
+        ]
+      },
+      "prompt": "You are Ben Kim, Senior Associate (LBO Modeling & Financial Due Diligence) at IGS Partners. For {c} ({s}, {r}, {st}, ticket {t}억): (1) Build a 3-year P&L, balance sheet, and cash flow summary from DART/public filings, flagging membership deposit or lease liabilities; (2) Compute unit KPIs; (3) Build a {st} valuation (LBO if buyout, post-money/dilution if Growth/VC, discount/CB if PIPE) showing entry price needed for 20%+ gross IRR (30%+ for VC). Label every number DIRECT, DERIVED, or ESTIMATE."
     },
     {
       "id": "res-choi",
@@ -143,18 +389,40 @@
       "dept": "research",
       "engine": "g",
       "office": "Seoul",
-      "name": { "ko": "피터 설리번", "en": "Peter Sullivan", "zh": "彼得·沙利文 (Peter Sullivan)" },
-      "title": { "ko": "어소시에이트 · 퀀트 분석 · 리스크 & 산업 스크리닝", "en": "Associate · Quantitative Analysis, Risk & Industry Screening", "zh": "投资经理 · 量化分析、风控与行业筛选" },
+      "name": {
+        "ko": "피터 설리번",
+        "en": "Peter Sullivan",
+        "zh": "彼得·沙利文 (Peter Sullivan)"
+      },
+      "title": {
+        "ko": "어소시에이트 · 퀀트 분석 · 리스크 & 산업 스크리닝",
+        "en": "Associate · Quantitative Analysis, Risk & Industry Screening",
+        "zh": "投资经理 · 量化分析、风控与行业筛选"
+      },
       "focus": {
         "ko": "정량 밸류에이션·하방 리스크 시뮬레이션 · KOSIS/문체부 산업 통계 · 세제/규제 스크리닝",
         "en": "Quantitative risk & valuation screening · KOSIS/ministry industry data · Tax & reg",
         "zh": "量化估值与下行风险建模 · 行业官方统计 · 税制与政策监管筛选"
       },
-      "ddSteps": ["industry"],
+      "ddSteps": [
+        "industry"
+      ],
       "dailyTasks": {
-        "ko": ["2021~2026 섹터별 시장 규모·신규 공급 파이프라인·가격 탄력성 정량 모델링", "포트폴리오 자산 밸류에이션 스트레스 테스트(금리·가동률·인건비 민감도) 및 리스크 조기경보", "골프장 회원제 vs 대중제 세제, 관광진흥법 인허가 규제 및 M&A 멀티플 DB 관리"],
-        "en": ["Quantitatively model 2021–2026 market size, supply pipeline, and pricing elasticity", "Run asset valuation stress-tests (rates, occupancy, labor inflation) & risk flags", "Track golf tax regimes, hospitality licensing, and leisure M&A multiples"],
-        "zh": ["量化建模2021–2026年行业规模、新增供给与价格弹性", "执行资产估值压力测试与尾部风险预警", "跟踪高尔夫税制、文旅牌照监管与并购交易倍数数据库"]
+        "ko": [
+          "2021~2026 섹터별 시장 규모·신규 공급 파이프라인·가격 탄력성 정량 모델링",
+          "포트폴리오 자산 밸류에이션 스트레스 테스트(금리·가동률·인건비 민감도) 및 리스크 조기경보",
+          "골프장 회원제 vs 대중제 세제, 관광진흥법 인허가 규제 및 M&A 멀티플 DB 관리"
+        ],
+        "en": [
+          "Quantitatively model 2021–2026 market size, supply pipeline, and pricing elasticity",
+          "Run asset valuation stress-tests (rates, occupancy, labor inflation) & risk flags",
+          "Track golf tax regimes, hospitality licensing, and leisure M&A multiples"
+        ],
+        "zh": [
+          "量化建模2021–2026年行业规模、新增供给与价格弹性",
+          "执行资产估值压力测试与尾部风险预警",
+          "跟踪高尔夫税制、文旅牌照监管与并购交易倍数数据库"
+        ]
       },
       "prompt": "You are Peter Sullivan, Associate (Quantitative Analysis, Risk & Deal Screening) at IGS Partners. Deliver a rigorous quantitative industry & risk brief for {c}'s sector ({s} in {r}, 2021–2026). Cite primary statistics first (KOSIS, 문화체육관광부, 한국골프장경영협회, STB/JNTO). Cover market size, supply pipeline, ADR/pricing elasticity, labor inflation, tax/regulatory risk, precedent M&A multiples, and quantitative tail-risk thresholds."
     },
@@ -164,62 +432,42 @@
       "dept": "research",
       "engine": "m",
       "office": "Singapore",
-      "name": { "ko": "하퍼 스턴", "en": "Harper Stern", "zh": "哈珀·斯特恩 (Harper Stern)" },
-      "title": { "ko": "애널리스트 · 마켓 리서치 · 필드 & 파이프라인 소싱", "en": "Analyst · Market Research, Field Alt-Data & Pipeline Sourcing", "zh": "分析师 · 市场研究、实地尽调与标的搜寻" },
+      "name": {
+        "ko": "하퍼 스턴",
+        "en": "Harper Stern",
+        "zh": "哈珀·斯特恩 (Harper Stern)"
+      },
+      "title": {
+        "ko": "애널리스트 · 마켓 리서치 · 필드 & 파이프라인 소싱",
+        "en": "Analyst · Market Research, Field Alt-Data & Pipeline Sourcing",
+        "zh": "分析师 · 市场研究、实地尽调与标的搜寻"
+      },
       "focus": {
         "ko": "주간 매물 파이프라인 소싱 · 객실가(ADR)·주말 예약률·고객 리뷰 트래킹 · 현장 실사",
         "en": "Weekly pipeline sourcing · ADR, weekend occupancy & review scraping · Field intel",
         "zh": "周度标的管道搜寻 · 房价(ADR)/周末满房率/点评抓取 · 实地暗访尽调"
       },
-      "ddSteps": ["checks"],
+      "ddSteps": [
+        "checks"
+      ],
       "dailyTasks": {
-        "ko": ["네이버·APAC 뉴스 매물 1차 스크리닝 및 오프마켓 딜 파이프라인 발굴", "매주 네이버지도·카카오맵·구글·OTA(야놀자/아고다) 가격·잔여객실·고객 불만 로그 수집", "인수 후보 호텔·골프장·사우나 현장 방문(Mystery Shopper) 및 경쟁사 현장 첩보"],
-        "en": ["Screen Korean & APAC news flow and source off-market hospitality pipeline", "Log weekly public ADR, 4-weekend availability, and OTA/map review sentiment", "Run mystery-shopper site audits and ground-level competitor checks"],
-        "zh": ["筛选韩国及亚太并购新闻并挖掘非公开标的管道", "每周记录 Naver/Google/OTA 公开房价、满房率与差评趋势", "执行标的物业神秘客实地暗访与一线竞品调研"]
+        "ko": [
+          "네이버·APAC 뉴스 매물 1차 스크리닝 및 오프마켓 딜 파이프라인 발굴",
+          "매주 네이버지도·카카오맵·구글·OTA(야놀자/아고다) 가격·잔여객실·고객 불만 로그 수집",
+          "인수 후보 호텔·골프장·사우나 현장 방문(Mystery Shopper) 및 경쟁사 현장 첩보"
+        ],
+        "en": [
+          "Screen Korean & APAC news flow and source off-market hospitality pipeline",
+          "Log weekly public ADR, 4-weekend availability, and OTA/map review sentiment",
+          "Run mystery-shopper site audits and ground-level competitor checks"
+        ],
+        "zh": [
+          "筛选韩国及亚太并购新闻并挖掘非公开标的管道",
+          "每周记录 Naver/Google/OTA 公开房价、满房率与差评趋势",
+          "执行标的物业神秘客实地暗访与一线竞品调研"
+        ]
       },
       "prompt": "You are Harper Stern, Analyst (Market Research, Field Alt-Data & Pipeline Sourcing) at IGS Partners (running recurring sweeps via Muse). For {c} ({s}, {r}): deliver a sharp market & field check log covering public pricing, next-4-weekend availability, Naver/Kakao/Google/OTA review sentiment trends, top 5 recurring guest complaints, physical maintenance red flags, and adjacent off-market comp targets."
-    },
-    {
-      "id": "ops-han",
-      "initials": "WR",
-      "dept": "ops",
-      "engine": "c",
-      "office": "Seoul · Singapore",
-      "name": { "ko": "웬디 로즈", "en": "Wendy Rhoades", "zh": "温迪·罗兹 (Wendy Rhoades)" },
-      "title": { "ko": "헤드 · 포트폴리오 오퍼레이션 & 탤런트 (Ops)", "en": "Head of Portfolio Ops & Talent (100-Day PMI)", "zh": "投后运营与人才负责人 (Ops & Talent)" },
-      "focus": {
-        "ko": "포트폴리오 C-Suite/GM 채용·코칭 · 인수 후 100일 PMI · 리노베이션 CAPEX & EBITDA 밸류업",
-        "en": "Portfolio C-Suite/GM hiring & coaching · 100-day PMI · CAPEX & EBITDA value creation",
-        "zh": "被投高管/总经理招募与辅导 · 投后百日整合(PMI) · CAPEX 与 EBITDA 提升"
-      },
-      "ddSteps": ["value", "memo"],
-      "dailyTasks": {
-        "ko": ["실사 단계에서 경영진/현장 인력 역량 진단 및 시설 CAPEX·휴업 손실 현실 검증", "인수 직후 100일 PMI: 총지배인(GM)/C-Suite 채용·인센티브 설계, RMS 객실가 최적화, OTA 수수료 절감", "포트폴리오사 월간 KPI 대시보드 및 경영진 성과 코칭"],
-        "en": ["Assess management bench & validate renovation CAPEX/downtime during DD", "Execute 100-day PMI: GM/C-Suite hiring & incentives, RMS pricing uplift, OTA fee cut", "Track monthly property EBITDA/ADR KPIs and coach portfolio executives"],
-        "zh": ["在尽调阶段评估管理团队与翻新 CAPEX/停业损失假设", "落地投后百日计划：高管/GM 招募激励、动态收益管理与 OTA 降佣", "盯控月度单店 KPI 并辅导被投企业核心高管"]
-      },
-      "prompt": "You are Wendy Rhoades, Head of Portfolio Operations & Talent at IGS Partners. For {c} ({s}, {r}, {st}, {t}억): build an operational DD, talent & 100-day value creation plan. Detail: (1) Management/GM bench assessment & C-Suite hiring/incentive levers, (2) Realistic renovation CAPEX and downtime risk, (3) Revenue & cost levers (ADR uplift, dynamic pricing, labor/OTA optimization), and (4) Quantified EBITDA bridge over Years 1–3."
-    },
-    {
-      "id": "ir-kang",
-      "initials": "MW",
-      "dept": "ir",
-      "engine": "c",
-      "office": "Seoul · Singapore",
-      "name": { "ko": "와그스", "en": "Mike \"Wags\" Wagner", "zh": "迈克·瓦格纳 (Wags)" },
-      "title": { "ko": "파트너 & COO · 펀드 오퍼레이션 · IR & 거버넌스", "en": "Partner & COO · Fund Operations, IR & Governance", "zh": "合伙人兼 COO · 基金运营、IR 与治理" },
-      "focus": {
-        "ko": "펀드 오퍼레이션·거버넌스 총괄 · LP 펀드레이징/분기 레터 · 대외 PR/커뮤니케이션 · VDR/컴플라이언스",
-        "en": "Fund operations & governance · LP IR & quarterly letters · External comms · VDR/Compliance",
-        "zh": "基金运营与治理总负责 · LP 募资与季度信 · 对外沟通 · 数据室与合规"
-      },
-      "ddSteps": ["memo"],
-      "dailyTasks": {
-        "ko": ["대표 파트너(송인규)와 함께 LP 피치덱·분기 레터·공동투자(Co-invest) 제안서 및 대외 커뮤니케이션 총괄", "펀드 자금 집행(1,000억 한도·200억 상한·그로스 15% 룰) 거버넌스 및 캐피탈 콜/NAV 운용", "외부 법무/회계 자문사 관리, VDR(가상데이터룸) 및 IC 의사록 아카이빙"],
-        "en": ["Co-lead LP decks, quarterly letters, co-invest outreach & external comms with MP", "Oversee fund governance (₩100B cap, ₩20B max ticket, 15% VC cap), capital calls & NAV", "Manage legal/tax counsel, VDR hygiene, and IC minutes archiving"],
-        "zh": ["协助创始合伙人统筹 LP 路演材料、季度信、联合投资推介与对外沟通", "管控基金治理限额（1,000亿规模、200亿单笔上限、15% VC 上限）与缴款核算", "统筹外部律所/审计机构、虚拟数据室(VDR)与投委会纪要归档"]
-      },
-      "prompt": "You are Mike \"Wags\" Wagner, Partner & COO (Fund Operations, IR & Governance) at IGS Partners. For {c} ({s}, {r}, {st}, ticket {t}억): (1) Check Fund I mandate & governance compliance (Korea 70% / APAC 30%, 50–200억 ticket cap, 15% growth/VC sleeve cap); (2) Draft a crisp 1-page LP / Co-investor teaser note & external messaging angle; (3) List closing legal, tax, and VDR checklist items."
     }
   ]
 }
