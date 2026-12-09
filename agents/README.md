@@ -4,15 +4,15 @@ IGS Partners operates as a lean 10-person Seoul–Singapore hospitality & leisur
 
 | # | Member | Dept | Office | Engine | Core Responsibility |
 |---|---|---|---|---|---|
-| 1 | **In Gyu Song (송인규)** | Leadership | Seoul · SG | Human (Me) | Founder & MP: Sourcing, LP IR, Founder talks, Final IC call |
-| 2 | **Jessica Pearson (제시카 피어슨)** | Leadership | SG · Seoul | Gemini | Co-MP (IC & Risk): Red Team, downside stress-test, exit audit |
-| 3 | **Harvey Specter (하비 스펙터)** | Deal Team | Seoul | Claude | Principal: Korea buyouts, advisor closing, peer comps, IC memo lead |
-| 4 | **Mike "Wags" Wagner (와그스)** | Deal Team | Singapore | Gemini | VP: APAC 30% sleeve sourcing, brokers, co-investors |
-| 5 | **Taylor Mason (테일러 메이슨)** | Deal Team | Seoul | Claude | Associate: DART filings, 3-yr financials, LBO/VC valuation |
-| 6 | **Mike Ross (마이크 로스)** | Deal Team | Seoul | Muse | Analyst: Weekly deal-flow screen, founder DD, Growth/VC |
-| 7 | **Katrina Bennett (카트리나 베넷)** | Research & DD | Seoul | Gemini | Sr. Research Assoc: KOSIS/industry data, tax/reg, M&A comps |
-| 8 | **Dollar Bill Stearn (달러 빌)** | Research & DD | Singapore | Muse | Field & Alt-Data: Weekly ADR, availability & review logs |
-| 9 | **Wendy Rhoades (웬디 로즈)** | Portfolio Ops | Seoul · SG | Claude | VP (Ops): CAPEX check, 100-day PMI, ADR/EBITDA value-up |
-| 10 | **Louis Litt (루이스 리트)** | IR & Fund Ops | Seoul · SG | Claude | Director: LP decks, mandate limits, legal/VDR/fund accounting |
+| 1 | **In Gyu Song (송인규)** | Leadership | Seoul · SG | Human (Me) | Founder & MP: Origination, LP IR, Founder talks, Final IC call |
+| 2 | **Bobby Axelrod (바비 액셀로드)** | Leadership | SG · Seoul | Gemini | Co-MP & CIO: IC, Capital Allocation, Red Team & Downside Risk |
+| 3 | **Harvey Specter (하비 스펙터)** | Deal Team | Seoul | Claude | Partner, Deal Origination: Korea buyouts, negotiations, SPA & exits |
+| 4 | **Eric Tao (에릭 타오)** | Deal Team | Singapore | Gemini | Partner, Capital Markets & APAC: Debt financing, syndication & APAC |
+| 5 | **Mike Ross (마이크 로스)** | Deal Team | Seoul | Muse | Vice President: Deal execution, structuring & founder/legal DD |
+| 6 | **Ben Kim (벤 킴)** | Deal Team | Seoul | Claude | Senior Associate: DART filings, LBO modeling & financial DD |
+| 7 | **Peter Sullivan (피터 설리번)** | Research & DD | Seoul | Gemini | Associate: Quantitative analysis, risk stress-testing & industry screening |
+| 8 | **Harper Stern (하퍼 스턴)** | Research & DD | Singapore | Muse | Analyst: Market research, pipeline sourcing & weekly field/OTA alt-data |
+| 9 | **Wendy Rhoades (웬디 로즈)** | Portfolio Ops | Seoul · SG | Claude | Head of Portfolio Ops & Talent: 100-day PMI, GM/C-Suite hiring & value-up |
+| 10 | **Mike "Wags" Wagner (와그스)** | IR & Fund Ops | Seoul · SG | Claude | Partner & COO: Fund operations, governance, LP IR, comms & VDR |
 
 All structured role specs, daily workflows, and deal-bound agent prompts live in `agents/roster.json` and `agents/ic-debates.json`, and are automatically compiled into the **Team & IC Room** tab of the Operational Workspace via `python3 scripts/build.py`.
