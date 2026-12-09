@@ -1286,10 +1286,20 @@ html[lang="ko"] .hero-title em, html[lang="zh"] .hero-title em { font-style: nor
 }
 .agent-av.dept-partners { background: #FFFFFF; color: #0A0A0A; border: 1.5px solid #0A0A0A; box-shadow: inset 0 -3px 0 var(--burg); }
 .agent-av.has-photo {
-  background: #FFFFFF url('dashboard/assets/founder-ingyu-song.jpg') center top / cover no-repeat !important;
+  background-color: #FFFFFF !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
   color: transparent !important;
+  border: 1.5px solid var(--line-strong) !important;
+  box-shadow: 0 4px 12px rgba(10, 10, 10, 0.14) !important;
+  overflow: hidden;
+}
+.agent-av.has-photo.dept-partners {
   border: 1.5px solid var(--burg) !important;
-  box-shadow: 0 6px 14px rgba(10, 10, 10, 0.16) !important;
+  box-shadow: 0 6px 14px rgba(110, 13, 37, 0.18) !important;
+}
+.agent-av.has-photo.portrait {
   aspect-ratio: 35 / 45;
   height: auto !important;
 }
@@ -4022,11 +4032,17 @@ function renderTeam() {
     const allMsgs = [...baseMsgs, ...mpLogs];
     const stanceLbl = (st, v) => st === 'mp' ? (v || 'MP') : st === 'bull' ? t('team.stanceBull') : st === 'bear' ? t('team.stanceBear') : t('team.stanceNeutral');
 
+    const AVATAR_BASE = location.pathname.includes('/dashboard/') ? 'assets/' : 'dashboard/assets/';
+    const memberPhotoStyle = (m) => {
+      const file = m.id === 'mp-andy' ? 'founder-ingyu-song.jpg' : `avatars/${m.id}.jpg`;
+      return `background-image:url('${AVATAR_BASE}${file}')`;
+    };
+
     $('#icThread').innerHTML = allMsgs.map(msg => {
       const m = memberById(msg.memberId) || members[0];
       return `<article class="ic-msg stance-${msg.stance}">
         <div class="ic-msg-head">
-          <div class="agent-av dept-${m.dept}${m.id === 'mp-andy' ? ' has-photo' : ''}">${esc(m.initials)}</div>
+          <div class="agent-av dept-${m.dept} has-photo" style="width:36px;height:36px;${memberPhotoStyle(m)}">${esc(m.initials)}</div>
           <div>
             <div style="font:600 13.5px/1.2 var(--sans)">${esc(m.name[LANG])} <span style="font-weight:400;color:var(--mute)">· ${esc(m.title[LANG])}</span></div>
             <div style="font-size:11px;color:var(--mute);margin-top:2px">${esc(msg.tag[LANG])}${msg.date ? ` · ${esc(msg.date)}` : ''}</div>
@@ -4041,6 +4057,12 @@ function renderTeam() {
     $('#icThread').innerHTML = `<div style="padding:20px;color:var(--mute)">${esc(t('dd.empty'))}</div>`;
   }
 
+  const AVATAR_BASE_TEAM = location.pathname.includes('/dashboard/') ? 'assets/' : 'dashboard/assets/';
+  const teamPhotoStyle = (m) => {
+    const file = m.id === 'mp-andy' ? 'founder-ingyu-song.jpg' : `avatars/${m.id}.jpg`;
+    return `background-image:url('${AVATAR_BASE_TEAM}${file}')`;
+  };
+
   // Right Column: Live Staff Agent Task Dispatch for selected deal
   const ddState = (d && d.dd) || {};
   $('#dispatchList').innerHTML = members.filter(m => !m.isHuman).map(m => {
@@ -4049,7 +4071,7 @@ function renderTeam() {
     const stText = anyRun ? t('dd.running') : anyDone ? t('dd.done') : t('dd.todo');
     return `<div class="dispatch-item">
       <div style="display:flex;align-items:center;gap:10px;min-width:0">
-        <div class="agent-av dept-${m.dept}" style="width:30px;height:30px;font-size:11px">${esc(m.initials)}</div>
+        <div class="agent-av dept-${m.dept} has-photo" style="width:34px;height:34px;${teamPhotoStyle(m)}">${esc(m.initials)}</div>
         <div style="min-width:0">
           <div style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name[LANG])} <span class="who-badge ${m.engine}" style="margin:0 0 0 4px;padding:1px 6px;font-size:9.5px">${esc(whoLbl(m.engine))}</span></div>
           <div style="font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.title[LANG])}</div>
@@ -4075,7 +4097,7 @@ function renderTeam() {
     const fullPrompt = fillAgentPrompt(m.prompt, d);
     return `<article class="roster-card ${m.dept === 'partners' ? 'is-partner' : ''}">
       <div style="display:flex;align-items:center;gap:12px">
-        <div class="agent-av dept-${m.dept}${m.id === 'mp-andy' ? ' has-photo' : ''}" style="width:${m.id === 'mp-andy' ? '48px' : '42px'};height:42px;font-size:14px">${esc(m.initials)}</div>
+        <div class="agent-av dept-${m.dept} has-photo portrait" style="width:48px;${teamPhotoStyle(m)}">${esc(m.initials)}</div>
         <div style="flex:1;min-width:0">
           <div style="font:500 18px/1.15 var(--serif)">${esc(m.name[LANG])}</div>
           <div style="font-size:12px;color:var(--mute);margin-top:2px">${esc(m.title[LANG])}</div>
